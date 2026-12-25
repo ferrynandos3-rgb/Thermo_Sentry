@@ -363,9 +363,9 @@ body {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.85rem, 3.05vw, 2.85rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 2.75vw, 2.55rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
   margin: 0 0 12px;
   white-space: nowrap;
 }
@@ -1067,8 +1067,12 @@ input[type="range"]::-moz-range-thumb {
   .kpi-strip, .readout-row, .sim-metrics, .controls-bar, .sdg-grid, .pin-grid { grid-template-columns: 1fr; }
   .card-header.studio-head { flex-wrap: wrap; }
   .hero-title { font-size: 1.8rem; white-space: normal; }
+  .brand-name { font-size: 0.86rem; }
+  .brand-mark { width: 30px; height: 30px; }
+  .topbar-inner { gap: 8px; }
   .topbar-controls { gap: 5px; }
-  .ctrl-pill { padding: 5px 9px; font-size: 0.66rem; }
+  .ctrl-pill { padding: 5px 8px; font-size: 0.66rem; }
+  #brushToggle { display: none; }
   .eng-table { display: block; overflow-x: auto; }
   .three-viewport { height: 340px; }
   .scope-dock, .brand-sub, .cursor-trail-canvas { display: none; }
