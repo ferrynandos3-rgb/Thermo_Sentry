@@ -117,8 +117,8 @@ if (container) {
 
   function resetCamera(exploded = false) {
     if (exploded) {
-      camGoalPos = new THREE.Vector3(-1.18, 0.98, 1.56);
-      camGoalTarget = new THREE.Vector3(0.0, 0.48, 0.0);
+      camGoalPos = new THREE.Vector3(-1.38, 1.08, 1.86);
+      camGoalTarget = new THREE.Vector3(0.0, 0.55, 0.0);
     } else {
       camGoalPos = DEFAULT_CAM_POS.clone();
       camGoalTarget = DEFAULT_TARGET.clone();
