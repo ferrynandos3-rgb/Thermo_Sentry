@@ -182,6 +182,8 @@
       footerAuthor: '<strong>Ferry Rizky Kurniawan</strong><br />Computer Engineering Study Program<br />Faculty of Computer Science<br />Universitas Brawijaya • 2027',
       footerDataH: 'Data Sources & Standards',
       footerData: 'ARPI (2025) • Bappenas (2021) • WHO (2006) & Permenkes 2/2023 • Perpres 83/2024 & 12/2025 • UNEP (2024) • WFP (2024) • 28 Verified APA 7th References.',
+      foot3dLink: 'Interactive 360° 3D Studio ↗',
+      footGhLink: 'GitHub Source Code ↗',
       scBtn1: '28°C SAFE', scBtn2: '23°C RAIN', scBtn3: 'PP DANGER'
     }
   };
@@ -356,16 +358,52 @@
     redrawAllCanvases();
   });
 
+  const topbarEl = document.querySelector('.topbar');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-drawer a'));
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    mobileNavLinks.forEach((a) => a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+  }
+
   window.addEventListener('scroll', () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     scrollBar.style.width = `${maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0}%`;
-    const y = window.scrollY + 130;
+    if (topbarEl) topbarEl.classList.toggle('scrolled', window.scrollY > 12);
+    const y = window.scrollY + 135;
     let currentId = sections[0]?.id;
     for (const s of sections) { if (s.offsetTop <= y) currentId = s.id; }
     navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+    mobileNavLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
   }, { passive: true });
+
+  // Smooth Scroll-Reveal Choreography
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in-view'));
+  }
 
   // ------------------------------------------------------------------------
   // 5. MODULE 01: HERO PARADOX CROSS-SECTION CANVAS
@@ -988,7 +1026,16 @@
     document.getElementById('pipe2Desc').textContent = lang === 'id'
       ? `Cahaya "${lt.name}" dinetralkan via 4-patch referensi (galat residu < 2,0 ΔE*).`
       : `"${lt.name}" neutralized via 4 reference patches (residual error < 2.0 ΔE*).`;
-    document.getElementById('cvJsonLog').textContent = `{\n  "batch_id": "SPPG-MLG04-20270817-B012",\n  "school_npsn": "20533814",\n  "lighting_calibrated": "${lt.name}",\n  "cie_lab": ${raw.lab},\n  "delta_e": ${raw.deltaNum.toFixed(2)},\n  "decision": "${st.decision}",\n  "prev_hash": "a94f82...c81e",\n  "entry_hash": "${raw.hash}"\n}`;
+    document.getElementById('cvJsonLog').innerHTML = `{
+  <span class="jk">"batch_id"</span>: <span class="js">"SPPG-MLG04-20270817-B012"</span>,
+  <span class="jk">"school_npsn"</span>: <span class="js">"20533814"</span>,
+  <span class="jk">"lighting_calibrated"</span>: <span class="js">"${lt.name}"</span>,
+  <span class="jk">"cie_lab"</span>: <span class="jn">${raw.lab}</span>,
+  <span class="jk">"delta_e"</span>: <span class="jn">${raw.deltaNum.toFixed(2)}</span>,
+  <span class="jk">"decision"</span>: <span class="js">"${st.decision}"</span>,
+  <span class="jk">"prev_hash"</span>: <span class="js">"a94f82...c81e"</span>,
+  <span class="jk">"entry_hash"</span>: <span class="js">"${raw.hash}"</span>
+}`;
     drawEdgeCvCanvas();
   }
 

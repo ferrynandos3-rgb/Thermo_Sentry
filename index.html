@@ -7,7 +7,7 @@
   <meta name="description" content="Penjelasan visual dan simulator interaktif THERMO-SENTRY: menjaga pangan segar dari petani hingga meja makan sekolah tanpa listrik di kotak, hanya Rp82/porsi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
   {
@@ -63,9 +63,19 @@
         <button class="ctrl-pill" id="themeToggle" type="button" title="Ubah tema terang (Nature Vellum) atau gelap (Forest Obsidian)">
           <span id="themeLabel">Terang</span>
         </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu Navigasi Seluler">
+    <a href="#paradoks" class="active" data-i18n="navParadox">Paradoks</a>
+    <a href="#arsitektur" data-i18n="navLayers">3 Lapisan</a>
+    <a href="#simulasi" data-i18n="navSim">Lab Suhu</a>
+    <a href="#edge-cv" data-i18n="navCv">Demo HP Guru</a>
+    <a href="#ekonomi" data-i18n="navEcon">Biaya &amp; SDGs</a>
+    <a href="#faq" data-i18n="navFaq">Tanya Jawab</a>
+  </nav>
 
   <main>
     <!-- ====================================================================
@@ -78,10 +88,10 @@
             <div class="kicker" data-i18n="heroKicker">IYIEC 2027 • KETAHANAN PANGAN &amp; AGRIKULTUR</div>
             <h1 class="hero-title">THERMO-SENTRY</h1>
             <p class="hero-question" data-i18n="heroQuestion">Dua kotak berangkat panas 66°C. Mengapa satunya basi sebelum jam makan?</p>
-            <p style="color: var(--ink-dim); font-size: 1.01rem; margin: 0 0 12px;" data-i18n-html="heroP1">
+            <p class="hero-prose" data-i18n-html="heroP1">
               Di Indonesia, <strong>30–50% hasil panen petani cepat rusak</strong> karena desa kekurangan gudang dingin, sementara makanan matang Program Makan Bergizi Gratis (MBG) dalam kotak plastik biasa <strong>jatuh ke zona bahaya bakteri hanya dalam 19 menit</strong>.
             </p>
-            <p style="color: var(--ink-dim); font-size: 0.96rem; margin: 0;" data-i18n-html="heroP2">
+            <p class="hero-prose" data-i18n-html="heroP2">
               <strong>THERMO-SENTRY</strong> menyambung hulu dan hilir secara alami: ruang dingin tenaga surya di desa, kotak makanan <strong>100% tanpa listrik</strong> berlapis bahan limbah sawit penahan panas &gt;60°C selama 5 jam, dan cek kesegaran instan memakai kamera HP guru tanpa internet.
             </p>
 
@@ -166,13 +176,15 @@
     <!-- ====================================================================
          MODULE 02: ARSITEKTUR 3 LAPISAN & ANATOMI KOTAK (EXPLODED VIEW)
          ==================================================================== -->
-    <section class="section" id="arsitektur">
+    <section class="section section-alt" id="arsitektur">
       <div class="container">
-        <div class="kicker" data-i18n="m2Kicker">MODUL 02 • ARSITEKTUR HULU–TRANSIT–HILIR</div>
-        <h2 class="section-title" data-i18n="m2Title">Bagaimana Sistem Bekerja dari Kebun Petani ke Meja Siswa?</h2>
-        <p class="section-lead" data-i18n-html="m2Lead">
-          Alih-alih menaruh elektronik mahal di setiap kotak makanan yang mudah rusak dicuci air panas, THERMO-SENTRY membagi tugas secara cerdas menjadi <strong>3 lapisan saling tersambung</strong>. Klik setiap lapisan atau geser <em>Exploded View</em> untuk membedah isi kotaknya.
-        </p>
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="m2Kicker">MODUL 02 • ARSITEKTUR HULU–TRANSIT–HILIR</div>
+          <h2 class="section-title" data-i18n="m2Title">Bagaimana Sistem Bekerja dari Kebun Petani ke Meja Siswa?</h2>
+          <p class="section-lead" data-i18n-html="m2Lead">
+            Alih-alih menaruh elektronik mahal di setiap kotak makanan yang mudah rusak dicuci air panas, THERMO-SENTRY membagi tugas secara cerdas menjadi <strong>3 lapisan saling tersambung</strong>. Klik setiap lapisan atau geser <em>Exploded View</em> untuk membedah isi kotaknya.
+          </p>
+        </div>
 
         <!-- 3-Layer Clickable Flow -->
         <div class="layer-selector" id="layerSelector">
@@ -194,12 +206,12 @@
         </div>
 
         <!-- Exploded Box Anatomy Studio -->
-        <div class="studio-grid">
+        <div class="studio-grid reveal">
           <div class="card">
-            <div class="card-header">
+            <div class="card-header studio-head">
               <div>
                 <span class="badge cyan" id="studioLayerBadge">Lapisan 2 • Studio 3D Blender PBR (360°)</span>
-                <h3 class="card-title" id="studioCanvasTitle" style="margin-top: 6px;">Model 3D Interaktif Kotak THERMO-SENTRY (20 Ompreng)</h3>
+                <h3 class="card-title" id="studioCanvasTitle" style="margin-top: 8px;">Model 3D Interaktif Kotak THERMO-SENTRY (20 Ompreng)</h3>
               </div>
               <button class="btn sm" id="autoExplodeBtn" type="button">Animasi Bongkar</button>
             </div>
@@ -222,11 +234,11 @@
               <div class="slider-group">
                 <div class="slider-label">
                   <span data-i18n="explodeLabel">Buka Lapisan Kotak (Exploded View 3D)</span>
-                  <strong id="explodeVal">0%</strong>
+                  <strong class="val-pill" id="explodeVal">0%</strong>
                 </div>
                 <input type="range" id="explodeSlider" min="0" max="100" value="0" />
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <div class="studio-preset-row">
                 <button class="btn sm" id="presetClosed" data-i18n="btnClosed" type="button">Tutup Rapat</button>
                 <button class="btn sm active" id="presetOpenLid" data-i18n="btnOpenLid" type="button">Buka Tutup</button>
                 <button class="btn sm" id="presetSplit" data-i18n="btnSplit" type="button">Urai 45%</button>
@@ -240,7 +252,7 @@
             <div>
               <div class="card-header">
                 <h3 class="card-title" data-i18n="inspectorTitle">Inspektor Komponen</h3>
-                <span class="mono" style="font-size: 0.72rem; color: var(--cyan);" id="inspectorCode">PIN 04 / 06</span>
+                <span class="mono" style="font-size: 0.74rem; font-weight: 700; color: var(--cyan);" id="inspectorCode">PIN 04 / 06</span>
               </div>
 
               <div class="pin-grid" id="pinGrid">
@@ -252,15 +264,15 @@
                 <button class="pin-btn" data-pin="5" type="button"><span class="pin-id">06</span><span data-i18n="pinBtn5">Boks HDPE</span></button>
               </div>
 
-              <div style="padding: 14px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line);">
-                <div class="mono" style="font-size: 0.68rem; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em;" id="pinRole">JANTUNG PENYIMPAN PANAS ALAMI</div>
-                <h4 style="font-family: var(--font-display); font-size: 1.08rem; margin: 4px 0 8px;" id="pinTitle">Pelat 3,5 kg Bio-PCM Sawit (SSPCM)</h4>
-                <p style="font-size: 0.88rem; color: var(--ink-dim); margin: 0;" id="pinDesc"></p>
+              <div class="inspector-detail">
+                <div class="mono" style="font-size: 0.71rem; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em;" id="pinRole">JANTUNG PENYIMPAN PANAS ALAMI</div>
+                <h4 style="font-family: var(--font-display); font-size: 1.12rem; line-height: 1.25; margin: 5px 0 9px;" id="pinTitle">Pelat 3,5 kg Bio-PCM Sawit (SSPCM)</h4>
+                <p style="font-size: 0.9rem; line-height: 1.65; color: var(--ink-dim); margin: 0;" id="pinDesc"></p>
                 <dl class="spec-dl" id="pinSpecs"></dl>
               </div>
             </div>
 
-            <div style="margin-top: 14px; font-size: 0.8rem; color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 10px;" data-i18n-html="zeroElecNote">
+            <div class="inspector-foot" data-i18n-html="zeroElecNote">
               <strong>Keunggulan Utama:</strong> Seluruh kotak <strong>0% komponen elektronik</strong> — aman dicuci air panas setiap siang tanpa takut korsleting atau menghasilkan sampah baterai.
             </div>
           </div>
@@ -273,13 +285,15 @@
          ==================================================================== -->
     <section class="section" id="simulasi">
       <div class="container">
-        <div class="kicker" data-i18n="m3Kicker">MODUL 03 • LABORATORIUM TERMAL INTERAKTIF</div>
-        <h2 class="section-title" data-i18n="m3Title">Buktikan Sendiri: Geser Waktu &amp; Lihat Suhu Makanan Berubah</h2>
-        <p class="section-lead" data-i18n-html="m3Lead">
-          Standar WHO dan Permenkes No. 2/2023 mewajibkan makanan matang tetap di atas <strong>60°C</strong> agar spora <em>Bacillus cereus</em> tidak membentuk racun. Geser waktu perjalanan atau ubah cuaca ke <strong>Hujan 23°C</strong> untuk melihat seberapa lama tiap jenis kotak mampu bertahan.
-        </p>
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="m3Kicker">MODUL 03 • LABORATORIUM TERMAL INTERAKTIF</div>
+          <h2 class="section-title" data-i18n="m3Title">Buktikan Sendiri: Geser Waktu &amp; Lihat Suhu Makanan Berubah</h2>
+          <p class="section-lead" data-i18n-html="m3Lead">
+            Standar WHO dan Permenkes No. 2/2023 mewajibkan makanan matang tetap di atas <strong>60°C</strong> agar spora <em>Bacillus cereus</em> tidak membentuk racun. Geser waktu perjalanan atau ubah cuaca ke <strong>Hujan 23°C</strong> untuk melihat seberapa lama tiap jenis kotak mampu bertahan.
+          </p>
+        </div>
 
-        <div class="card">
+        <div class="card reveal">
           <div class="controls-bar">
             <div class="slider-group">
               <div class="slider-label">
@@ -344,15 +358,17 @@
     <!-- ====================================================================
          MODULE 04: DEMO INTERAKTIF SCANNER EDGE-CV SEKOLAH (OFFLINE)
          ==================================================================== -->
-    <section class="section" id="edge-cv">
+    <section class="section section-alt" id="edge-cv">
       <div class="container">
-        <div class="kicker" data-i18n="m4Kicker">MODUL 04 • VERIFIKASI OBJEKTIF DI SEKOLAH (100% OFFLINE)</div>
-        <h2 class="section-title" data-i18n="m4Title">Coba Jadi Guru Sekolah: Pindai Strip Kesegaran Tanpa Internet</h2>
-        <p class="section-lead" data-i18n-html="m4Lead">
-          Bagaimana sekolah di desa terpencil memastikan makanan benar-benar layak dibagikan tanpa menebak-nebak dari bau? Pilih kondisi makanan dan ubah lampu ruang kelas di bawah—lihat bagaimana <strong>kartu kalibrasi 4 warna</strong> mengoreksi cahaya kamera HP biasa secara otomatis.
-        </p>
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="m4Kicker">MODUL 04 • VERIFIKASI OBJEKTIF DI SEKOLAH (100% OFFLINE)</div>
+          <h2 class="section-title" data-i18n="m4Title">Coba Jadi Guru Sekolah: Pindai Strip Kesegaran Tanpa Internet</h2>
+          <p class="section-lead" data-i18n-html="m4Lead">
+            Bagaimana sekolah di desa terpencil memastikan makanan benar-benar layak dibagikan tanpa menebak-nebak dari bau? Pilih kondisi makanan dan ubah lampu ruang kelas di bawah—lihat bagaimana <strong>kartu kalibrasi 4 warna</strong> mengoreksi cahaya kamera HP biasa secara otomatis.
+          </p>
+        </div>
 
-        <div class="grid-2">
+        <div class="grid-2 reveal">
           <!-- Left: Controls + Phone Mockup -->
           <div class="card">
             <div class="card-header">
@@ -379,6 +395,7 @@
             </div>
 
             <div class="phone-mockup">
+              <div class="phone-notch" aria-hidden="true"></div>
               <div class="phone-status">
                 <span data-i18n="phoneMode">OFFLINE MODE • SQLITE READY</span>
                 <span id="cvLatency">LATENSI: 248 ms</span>
@@ -462,13 +479,15 @@
          ==================================================================== -->
     <section class="section" id="ekonomi">
       <div class="container">
-        <div class="kicker" data-i18n="m5Kicker">MODUL 05 • KELAYAKAN EKONOMI &amp; DAMPAK SDGs</div>
-        <h2 class="section-title" data-i18n="m5Title">Murah untuk Negara, Menguntungkan Desa, dan Ramah Iklim</h2>
-        <p class="section-lead" data-i18n-html="m5Lead">
-          Teknologi hebat tidak akan terpakai jika mahal. Hitung sendiri penghematan anggaran dapur SPPG dan uji ketahanan keuangan <strong>Solar-Thermal Cold Hub Desa</strong> meski kunjungan petani turun 30%.
-        </p>
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="m5Kicker">MODUL 05 • KELAYAKAN EKONOMI &amp; DAMPAK SDGs</div>
+          <h2 class="section-title" data-i18n="m5Title">Murah untuk Negara, Menguntungkan Desa, dan Ramah Iklim</h2>
+          <p class="section-lead" data-i18n-html="m5Lead">
+            Teknologi hebat tidak akan terpakai jika mahal. Hitung sendiri penghematan anggaran dapur SPPG dan uji ketahanan keuangan <strong>Solar-Thermal Cold Hub Desa</strong> meski kunjungan petani turun 30%.
+          </p>
+        </div>
 
-        <div class="grid-2">
+        <div class="grid-2 reveal">
           <!-- Left: Portion Cost & Savings Calculator -->
           <div class="card">
             <div class="card-header">
@@ -619,15 +638,17 @@
     <!-- ====================================================================
          MODULE 06: TANYA JAWAB
          ==================================================================== -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
-        <div class="kicker" data-i18n="m6Kicker">MODUL 06 • PERTANYAAN UMUM &amp; VALIDASI PAKAR</div>
-        <h2 class="section-title" data-i18n="m6Title">Masih Penasaran? Ini Jawaban Jujur di Balik Desainnya</h2>
-        <p class="section-lead" data-i18n="m6Lead">
-          Dirangkum dari pertanyaan paling sering muncul dari masyarakat umum maupun uji kritis profesor teknik termal, mikrobiologi pangan, dan ekonomi pembangunan.
-        </p>
+        <div class="section-head reveal">
+          <div class="kicker" data-i18n="m6Kicker">MODUL 06 • PERTANYAAN UMUM &amp; VALIDASI PAKAR</div>
+          <h2 class="section-title" data-i18n="m6Title">Masih Penasaran? Ini Jawaban Jujur di Balik Desainnya</h2>
+          <p class="section-lead" data-i18n="m6Lead">
+            Dirangkum dari pertanyaan paling sering muncul dari masyarakat umum maupun uji kritis profesor teknik termal, mikrobiologi pangan, dan ekonomi pembangunan.
+          </p>
+        </div>
 
-        <div class="faq-grid" id="faqGrid">
+        <div class="faq-grid reveal" id="faqGrid">
           <div class="faq-item open">
             <button class="faq-btn" type="button">
               <div>
@@ -711,6 +732,10 @@
         <p style="margin: 0; max-width: 46ch;" data-i18n-html="footerDesc">
           Arsitektur <em>Cyber-Physical</em> Rantai Termal Pasif Dwi-Pita Berbasis Bio-PCM Sawit dan <em>Edge-Colorimetric Vision</em> untuk Memutus Susut Pangan Pascapanen serta Risiko <em>Time-Temperature Abuse</em> pada Distribusi Gizi Nasional.
         </p>
+        <div class="footer-links">
+          <a class="footer-link" href="#arsitektur" data-i18n="foot3dLink">Studio 3D Interaktif 360° ↗</a>
+          <a class="footer-link" href="https://github.com/ferrynandos3-rgb/Thermo_Sentry" target="_blank" rel="noopener noreferrer" data-i18n="footGhLink">Kode Sumber GitHub ↗</a>
+        </div>
       </div>
       <div>
         <h4 class="footer-heading" data-i18n="footerAuthorH">Penulis &amp; Afiliasi</h4>
