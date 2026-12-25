@@ -89,7 +89,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 ::selection { background: var(--lime-soft); color: var(--ink); }
 
 body {
@@ -363,9 +363,9 @@ body {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.15rem, 3.55vw, 3.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  font-size: clamp(1.85rem, 3.05vw, 2.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   margin: 0 0 12px;
   white-space: nowrap;
 }
@@ -573,10 +573,11 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: -0.018em;
 }
 
+.hero-grid > *, .grid-2 > *, .studio-grid > * { min-width: 0; }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.02fr 1.08fr;
-  gap: clamp(28px, 4vw, 52px);
+  grid-template-columns: 0.98fr 1.12fr;
+  gap: clamp(26px, 3.6vw, 48px);
   align-items: start;
 }
 
@@ -1065,6 +1066,10 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 640px) {
   .kpi-strip, .readout-row, .sim-metrics, .controls-bar, .sdg-grid, .pin-grid { grid-template-columns: 1fr; }
   .card-header.studio-head { flex-wrap: wrap; }
+  .hero-title { font-size: 1.8rem; white-space: normal; }
+  .topbar-controls { gap: 5px; }
+  .ctrl-pill { padding: 5px 9px; font-size: 0.66rem; }
+  .eng-table { display: block; overflow-x: auto; }
   .three-viewport { height: 340px; }
   .scope-dock, .brand-sub, .cursor-trail-canvas { display: none; }
 }
