@@ -1066,12 +1066,14 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 640px) {
   .kpi-strip, .readout-row, .sim-metrics, .controls-bar, .sdg-grid, .pin-grid { grid-template-columns: 1fr; }
   .card-header.studio-head { flex-wrap: wrap; }
-  .hero-title { font-size: 1.8rem; white-space: normal; }
-  .brand-name { font-size: 0.86rem; }
-  .brand-mark { width: 30px; height: 30px; }
-  .topbar-inner { gap: 8px; }
-  .topbar-controls { gap: 5px; }
-  .ctrl-pill { padding: 5px 8px; font-size: 0.66rem; }
+  .hero-title { font-size: 1.72rem; white-space: normal; }
+  .brand { gap: 7px; min-width: 0; }
+  .brand-name { font-size: 0.72rem; letter-spacing: -0.04em; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 8px; }
+  .topbar-inner { gap: 6px; }
+  .topbar-controls { gap: 4px; }
+  .ctrl-pill { padding: 4px 7px; font-size: 0.64rem; gap: 4px; }
+  .menu-toggle { width: 32px; height: 32px; font-size: 0.95rem; }
   #brushToggle { display: none; }
   .eng-table { display: block; overflow-x: auto; }
   .three-viewport { height: 340px; }
