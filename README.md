@@ -14,7 +14,7 @@ Dirancang agar masyarakat awam maupun juri/pakar dapat langsung menguji model fi
 - **Tema Nature & Efek Rail Kursor**: Mode **Terang** (*Botanical Drafting Vellum*) dan **Gelap** (*Forest Obsidian*) lengkap dengan efek jalur kuas/rail spektral 60fps (`Kuas: Aktif`).
 - **6 Modul Interaktif**:
   1. **Paradoks Dua Kotak**: Visualisasi penampang aliran panas kotak plastik PP biasa vs insulasi busa vs THERMO-SENTRY SSPCM (28°C tropis & *stress test* hujan 23°C).
-  2. **Arsitektur 3 Lapisan & Exploded View**: Bedah isometrik interaktif 6 komponen kotak (`0% elektronik`, tahan cuci air panas) serta skema Cold Hub Desa (Lapisan 1) dan verifikasi sekolah (Lapisan 3).
+  2. **Arsitektur 3 Lapisan & Studio 3D Blender PBR (360° Interaktif)**: Model 3D `thermo_sentry_3d.glb` yang dapat diputar 360°, di-zoom, dibuka tutupnya 100°, dan dibongkar (*Exploded View* 6 lapisan real-time) via Three.js PBR, dilengkapi skema Cold Hub Desa (Lapisan 1) dan verifikasi sekolah (Lapisan 3).
   3. **Lab Simulasi Suhu (0–6 Jam)**: Solver numerik ODE waktu nyata (paritas 100% dengan simulasi Python $\Delta t = 1\text{ s}$) — geser waktu transit, massa pelat SSPCM sawit, ubah cuaca, dan unduh hasil CSV.
   4. **Demo Scanner Edge-CV Sekolah (100% Luring)**: Uji koreksi pencahayaan 4-patch (*Affine 3×3*) dan skor warna CIELAB $\Delta E^*$ beserta pratinjau log audit berantai SHA-256.
   5. **Ekonomi & Ketahanan Cold Hub Desa + 5 Pilar SDGs**: Kalkulator penghematan dapur SPPG dan uji ketahanan arus kas Cold Hub 2,5 ton (*Blended*, *Basis*, dan *Stress Test* petani -30%).

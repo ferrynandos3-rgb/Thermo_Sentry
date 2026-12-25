@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- 3px Spectral Nature Scroll Progress Bar -->
@@ -190,27 +198,38 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <span class="badge cyan" id="studioLayerBadge">Lapisan 2 • Anatomi Kotak Pasif</span>
-                <h3 class="card-title" id="studioCanvasTitle" style="margin-top: 6px;">Bedah Lapisan Kotak THERMO-SENTRY (20 Ompreng)</h3>
+                <span class="badge cyan" id="studioLayerBadge">Lapisan 2 • Studio 3D Blender PBR (360°)</span>
+                <h3 class="card-title" id="studioCanvasTitle" style="margin-top: 6px;">Model 3D Interaktif Kotak THERMO-SENTRY (20 Ompreng)</h3>
               </div>
               <button class="btn sm" id="autoExplodeBtn" type="button">Animasi Bongkar</button>
             </div>
 
-            <div class="canvas-frame">
-              <canvas id="studioCanvas" width="720" height="410" aria-label="Diagram interaktif 3 lapisan dan anatomi kotak THERMO-SENTRY"></canvas>
+            <div class="canvas-frame studio-stage-frame">
+              <div id="threeViewport" class="three-viewport" aria-label="Model 3D Interaktif THERMO-SENTRY 360 derajat">
+                <div class="three-loading" id="threeLoading" data-i18n="loading3d">Memuat model 3D Blender PBR…</div>
+                <div class="three-hud-top">
+                  <span class="three-chip" data-i18n="hudOrbitHint">360° INTERAKTIF • SERET UNTUK PUTAR • SCROLL ZOOM</span>
+                </div>
+                <div class="three-hud-bottom">
+                  <button class="three-hud-btn active" id="btnAutoSpin" type="button" data-i18n="btnAutoSpin">⟳ Putar Otomatis</button>
+                  <button class="three-hud-btn" id="btnResetCam" type="button" data-i18n="btnResetCam">⌖ Reset Sudut</button>
+                </div>
+              </div>
+              <canvas id="studioCanvas" width="720" height="410" style="display: none;" aria-label="Diagram interaktif 3 lapisan dan anatomi kotak THERMO-SENTRY"></canvas>
             </div>
 
             <div class="studio-toolbar" id="explodeToolbar">
               <div class="slider-group">
                 <div class="slider-label">
-                  <span data-i18n="explodeLabel">Buka Lapisan Kotak (Exploded View)</span>
-                  <strong id="explodeVal">45%</strong>
+                  <span data-i18n="explodeLabel">Buka Lapisan Kotak (Exploded View 3D)</span>
+                  <strong id="explodeVal">0%</strong>
                 </div>
-                <input type="range" id="explodeSlider" min="0" max="100" value="45" />
+                <input type="range" id="explodeSlider" min="0" max="100" value="0" />
               </div>
-              <div style="display: flex; gap: 6px;">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
                 <button class="btn sm" id="presetClosed" data-i18n="btnClosed" type="button">Tutup Rapat</button>
-                <button class="btn sm active" id="presetSplit" data-i18n="btnSplit" type="button">Urai 45%</button>
+                <button class="btn sm active" id="presetOpenLid" data-i18n="btnOpenLid" type="button">Buka Tutup</button>
+                <button class="btn sm" id="presetSplit" data-i18n="btnSplit" type="button">Urai 45%</button>
                 <button class="btn sm" id="presetFull" data-i18n="btnFull" type="button">Bongkar 100%</button>
               </div>
             </div>
@@ -730,5 +749,6 @@
   </aside>
 
   <script src="./app.js" defer></script>
+  <script type="module" src="./viewer3d.js"></script>
 </body>
 </html>

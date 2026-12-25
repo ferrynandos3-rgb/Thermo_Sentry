@@ -113,7 +113,9 @@
       l1Num: 'LAYER 1 • UPSTREAM (VILLAGE • 2–8°C)', l1Name: 'Battery-Free Solar Cold Hub', l1Sub: 'Pre-cools farmers’ vegetables & fish before SPPG kitchens cook them. Driven by 1 ESP32-S3 node (Rp730k).',
       l2Num: 'LAYER 2 • TRANSIT (ROAD • >60°C)', l2Name: 'Passive Palm Bio-PCM Box (0% Power)', l2Sub: '3.5 kg palm-waste plate holds meals >60°C for 5.12 hrs. Hot-washable and zero e-waste.',
       l3Num: 'LAYER 3 • DOWNSTREAM (SCHOOL • OFFLINE)', l3Name: 'Natural Color Strip & Teacher Phone Scan', l3Sub: 'Chitosan–roselle sticker changes color if spoilage gas rises. Any phone verifies offline in <350 ms.',
-      explodeLabel: 'Open Box Layers (Exploded View)', btnClosed: 'Closed', btnSplit: 'Split 45%', btnFull: 'Explode 100%',
+      explodeLabel: 'Open 3D Box Layers (Exploded View)', btnClosed: 'Closed', btnOpenLid: 'Open Lid', btnSplit: 'Split 45%', btnFull: 'Explode 100%',
+      loading3d: 'Loading Blender PBR 3D Model…', hudOrbitHint: '360° INTERACTIVE • DRAG TO ORBIT • SCROLL ZOOM',
+      btnAutoSpin: '⟳ Auto Spin', btnResetCam: '⌖ Reset View',
       animStart: 'Animate Explode', animStop: 'Stop Animation',
       inspectorTitle: 'Component Inspector',
       pinBtn0: 'Lid & Gasket', pinBtn1: 'TVB-N Strip', pinBtn2: '20 Meal Trays', pinBtn3: 'SSPCM Plate', pinBtn4: 'PU Insulation', pinBtn5: 'HDPE Shell',
@@ -337,6 +339,7 @@
     const next = isDark() ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     document.getElementById('themeLabel').textContent = next === 'dark' ? I18N[lang].themeDark : I18N[lang].themeLight;
+    if (window.TS3D) window.TS3D.setTheme(next === 'dark');
     redrawAllCanvases();
   });
 
@@ -552,10 +555,11 @@
   // ------------------------------------------------------------------------
   const studioCanvas = document.getElementById('studioCanvas');
   const sctx = studioCanvas.getContext('2d');
+  const threeViewport = document.getElementById('threeViewport');
   const explodeSlider = document.getElementById('explodeSlider');
   const explodeVal = document.getElementById('explodeVal');
   const explodeToolbar = document.getElementById('explodeToolbar');
-  let activeLayer = 2, activePin = 3, explodePct = 45, autoExplode = false;
+  let activeLayer = 2, activePin = 3, explodePct = 0, lidOpen = true, autoExplode = false;
 
   const PINS = [
     {
@@ -601,19 +605,36 @@
   }
 
   document.querySelectorAll('#pinGrid .pin-btn').forEach((btn) => {
-    btn.addEventListener('click', () => { activePin = Number(btn.getAttribute('data-pin')); activeLayer = 2; syncLayerUI(); updateInspector(); drawStudioCanvas(); });
+    btn.addEventListener('click', () => {
+      activePin = Number(btn.getAttribute('data-pin'));
+      activeLayer = 2;
+      syncLayerUI();
+      updateInspector();
+      if (activePin === 3 || activePin === 4) {
+        if (explodePct < 55) setExplode(75);
+      } else if (activePin === 0 || activePin === 1 || activePin === 2) {
+        if (explodePct === 0 && !lidOpen) setOpenLidState(true);
+      }
+      if (window.TS3D) window.TS3D.highlightPin(activePin);
+      drawStudioCanvas();
+    });
   });
 
   function syncLayerUI() {
     document.querySelectorAll('#layerSelector .layer-tab').forEach((t) => t.classList.toggle('active', Number(t.getAttribute('data-layer')) === activeLayer));
     const badge = document.getElementById('studioLayerBadge'), title = document.getElementById('studioCanvasTitle');
+    const is3D = activeLayer === 2;
+    if (threeViewport) threeViewport.style.display = is3D ? 'block' : 'none';
+    studioCanvas.style.display = is3D ? 'none' : 'block';
+    if (window.TS3D) window.TS3D.setVisible(is3D);
+
     if (activeLayer === 1) {
       badge.textContent = lang === 'id' ? 'Lapisan 1 • Hulu Desa (2–8°C)' : 'Layer 1 • Village Upstream (2–8°C)';
       title.textContent = lang === 'id' ? 'Solar-Thermal Cold Hub Desa & Kendali ESP32-S3' : 'Village Solar-Thermal Cold Hub & ESP32-S3 Control';
       explodeToolbar.style.opacity = '0.45';
     } else if (activeLayer === 2) {
-      badge.textContent = lang === 'id' ? 'Lapisan 2 • Anatomi Kotak Pasif' : 'Layer 2 • Passive Box Anatomy';
-      title.textContent = lang === 'id' ? 'Bedah Lapisan Kotak THERMO-SENTRY (20 Ompreng)' : 'THERMO-SENTRY Box Cutaway (20 Meal Trays)';
+      badge.textContent = lang === 'id' ? 'Lapisan 2 • Studio 3D Blender PBR (360°)' : 'Layer 2 • Blender 3D PBR Studio (360°)';
+      title.textContent = lang === 'id' ? 'Model 3D Interaktif Kotak THERMO-SENTRY (20 Ompreng)' : 'Interactive 3D THERMO-SENTRY Box (20 Meal Trays)';
       explodeToolbar.style.opacity = '1';
     } else {
       badge.textContent = lang === 'id' ? 'Lapisan 3 • Hilir Sekolah (Offline)' : 'Layer 3 • School Downstream (Offline)';
@@ -627,29 +648,43 @@
   });
 
   function updateExplodePresetBtns(v) {
-    document.getElementById('presetClosed').classList.toggle('active', v === 0);
-    document.getElementById('presetSplit').classList.toggle('active', v === 45);
-    document.getElementById('presetFull').classList.toggle('active', v === 100);
+    document.getElementById('presetClosed').classList.toggle('active', v === 0 && !lidOpen);
+    document.getElementById('presetOpenLid').classList.toggle('active', v === 0 && lidOpen);
+    document.getElementById('presetSplit').classList.toggle('active', v === 45 && !lidOpen);
+    document.getElementById('presetFull').classList.toggle('active', v === 100 && !lidOpen);
   }
 
   explodeSlider.addEventListener('input', () => {
-    autoExplode = false; activeLayer = 2; syncLayerUI();
+    autoExplode = false; lidOpen = false; activeLayer = 2; syncLayerUI();
     explodePct = Number(explodeSlider.value); explodeVal.textContent = `${explodePct}%`;
-    updateExplodePresetBtns(explodePct); drawStudioCanvas();
+    updateExplodePresetBtns(explodePct);
+    if (window.TS3D) window.TS3D.setExplode(explodePct);
+    drawStudioCanvas();
   });
 
-  document.getElementById('presetClosed').addEventListener('click', () => setExplode(0));
+  document.getElementById('presetClosed').addEventListener('click', () => setOpenLidState(false));
+  document.getElementById('presetOpenLid').addEventListener('click', () => setOpenLidState(true));
   document.getElementById('presetSplit').addEventListener('click', () => setExplode(45));
   document.getElementById('presetFull').addEventListener('click', () => setExplode(100));
   document.getElementById('autoExplodeBtn').addEventListener('click', () => {
-    activeLayer = 2; syncLayerUI(); autoExplode = !autoExplode;
+    activeLayer = 2; lidOpen = false; syncLayerUI(); autoExplode = !autoExplode;
     document.getElementById('autoExplodeBtn').textContent = autoExplode ? I18N[lang].animStop : I18N[lang].animStart;
   });
 
+  function setOpenLidState(open) {
+    autoExplode = false; document.getElementById('autoExplodeBtn').textContent = I18N[lang].animStart;
+    activeLayer = 2; lidOpen = open; explodePct = 0; explodeSlider.value = '0'; explodeVal.textContent = '0%';
+    syncLayerUI(); updateExplodePresetBtns(0);
+    if (window.TS3D) window.TS3D.setOpenLid(open);
+    drawStudioCanvas();
+  }
+
   function setExplode(v) {
     autoExplode = false; document.getElementById('autoExplodeBtn').textContent = I18N[lang].animStart;
-    activeLayer = 2; syncLayerUI(); explodePct = v; explodeSlider.value = String(v);
-    explodeVal.textContent = `${v}%`; updateExplodePresetBtns(v); drawStudioCanvas();
+    activeLayer = 2; lidOpen = false; syncLayerUI(); explodePct = v; explodeSlider.value = String(v);
+    explodeVal.textContent = `${v}%`; updateExplodePresetBtns(v);
+    if (window.TS3D) window.TS3D.setExplode(v);
+    drawStudioCanvas();
   }
 
   function drawIsoSlab(ctx, cx, cy, rx, ry, h, topCol, leftCol, rightCol, strokeCol) {
@@ -1099,7 +1134,9 @@
     if (autoExplode && activeLayer === 2) {
       explodePct = Math.round(50 + 50 * Math.sin(animTick * 0.035));
       explodeSlider.value = String(explodePct); explodeVal.textContent = `${explodePct}%`;
-      updateExplodePresetBtns(explodePct); drawStudioCanvas();
+      updateExplodePresetBtns(explodePct);
+      if (window.TS3D) window.TS3D.setExplode(explodePct);
+      drawStudioCanvas();
     }
     if (simPlaying) {
       simTime += 0.025;
