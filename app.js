@@ -6,6 +6,97 @@
   'use strict';
 
   // ------------------------------------------------------------------------
+  // 0. FORCE TOP-OF-PAGE ARRIVAL & CHOREOGRAPHED LOADING ANIMATION
+  // ------------------------------------------------------------------------
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  function forceScrollTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+  forceScrollTop();
+  window.addEventListener('pageshow', () => {
+    if (!window.location.hash) forceScrollTop();
+  });
+
+  (function initPreloader() {
+    const preloader = document.getElementById('tsPreloader');
+    const barFill = document.getElementById('preloaderBarFill');
+    const pctEl = document.getElementById('preloaderPct');
+    const statusEl = document.getElementById('preloaderStatus');
+    const arcEl = document.getElementById('preloaderArc');
+    if (!preloader) {
+      document.documentElement.classList.remove('is-loading');
+      document.body.classList.remove('is-loading');
+      return;
+    }
+
+    const CIRCUMFERENCE = 301.59;
+    const startTs = performance.now();
+    const MIN_DURATION = 1150;
+    const MAX_DURATION = 2400;
+    let progress = 0;
+    let dismissed = false;
+
+    const stages = [
+      [35, 'Menyiapkan antarmuka termal pasif…'],
+      [72, 'Mengkalibrasi solver ODE (Δt = 1 s)…'],
+      [96, 'Memuat Studio 3D Blender PBR 360°…'],
+      [101, 'Siap dieksplorasi • THERMO-SENTRY']
+    ];
+
+    function setVisual(p) {
+      const clamped = Math.max(0, Math.min(100, p));
+      if (barFill) barFill.style.width = `${clamped.toFixed(1)}%`;
+      if (pctEl) pctEl.textContent = `${Math.round(clamped)}%`;
+      if (arcEl) arcEl.style.strokeDashoffset = (CIRCUMFERENCE * (1 - clamped / 100)).toFixed(2);
+      if (statusEl) {
+        const found = stages.find(([cap]) => clamped < cap) || stages[stages.length - 1];
+        statusEl.textContent = found[1];
+      }
+    }
+
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      setVisual(100);
+      forceScrollTop();
+      setTimeout(() => {
+        preloader.classList.add('done');
+        document.documentElement.classList.remove('is-loading');
+        document.body.classList.remove('is-loading');
+        forceScrollTop();
+        // Guarantee top-of-page lock right after layout unlock
+        requestAnimationFrame(forceScrollTop);
+        setTimeout(() => { preloader.style.display = 'none'; }, 600);
+      }, 160);
+    }
+
+    function step(now) {
+      if (dismissed) return;
+      const elapsed = now - startTs;
+      const pageReady = document.readyState === 'complete';
+      const modelReady = Boolean(window.TS3D && typeof window.TS3D.getState === 'function' && window.TS3D.getState().loaded);
+      const timeFrac = Math.min(1, elapsed / MIN_DURATION);
+      const easedTarget = (pageReady && modelReady) ? 100 : Math.min(94, timeFrac * 92 + (pageReady ? 5 : 0));
+      progress += (easedTarget - progress) * 0.16;
+      setVisual(progress);
+      forceScrollTop();
+
+      if ((elapsed >= MIN_DURATION && pageReady && (modelReady || elapsed >= 1750)) || elapsed >= MAX_DURATION) {
+        dismiss();
+        return;
+      }
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+    setTimeout(dismiss, MAX_DURATION + 350);
+  })();
+
+  // ------------------------------------------------------------------------
   // 1. EXACT PHYSICAL CONSTANTS (100% Parity with simulasi_termal_colab.py)
   // ------------------------------------------------------------------------
   const PHYS = {
