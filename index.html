@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THERMO-SENTRY — Studio Interaktif Rantai Termal Pasif Bio-PCM &amp; Edge-CV</title>
+  <meta name="description" content="Penjelasan visual dan simulator interaktif THERMO-SENTRY: menjaga pangan segar dari petani hingga meja makan sekolah tanpa listrik di kotak, hanya Rp82/porsi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 3px Spectral Nature Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Interactive Spectral Nature Cursor Rail / Brush Trail -->
+  <canvas id="cursorTrailCanvas" class="cursor-trail-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#paradoks" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.8 7.4 5.5 11.1 5.5 14.5C5.5 18.1 8.4 21 12 21C15.6 21 18.5 18.1 18.5 14.5C18.5 11.1 16.2 7.4 12 3Z" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 8V16M9.5 13.5L12 16L14.5 13.5" stroke="#0b7a68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">THERMO-SENTRY</span>
+          <span class="brand-sub" data-i18n="brandSub">RANTAI TERMAL PASIF • IYIEC 2027</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#paradoks" class="active" data-i18n="navParadox">Paradoks</a>
+        <a href="#arsitektur" data-i18n="navLayers">3 Lapisan</a>
+        <a href="#simulasi" data-i18n="navSim">Lab Suhu</a>
+        <a href="#edge-cv" data-i18n="navCv">Demo HP Guru</a>
+        <a href="#ekonomi" data-i18n="navEcon">Biaya &amp; SDGs</a>
+        <a href="#faq" data-i18n="navFaq">Tanya Jawab</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button class="ctrl-pill brush-on" id="brushToggle" type="button" title="Aktifkan atau matikan efek jalur kuas kursor">
+          <span class="status-dot"></span>
+          <span id="brushLabel">Kuas: Aktif</span>
+        </button>
+        <button class="ctrl-pill" id="langToggle" type="button" title="Ganti Bahasa Indonesia / English">
+          <span id="langIdSpan" class="lang-active">ID</span>
+          <span style="opacity:0.45;">/</span>
+          <span id="langEnSpan" class="lang-dim">EN</span>
+        </button>
+        <button class="ctrl-pill" id="themeToggle" type="button" title="Ubah tema terang (Nature Vellum) atau gelap (Forest Obsidian)">
+          <span id="themeLabel">Terang</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         MODULE 01: HERO & PARADOKS DUA KOTAK MAKANAN
+         ==================================================================== -->
+    <section class="section hero-section" id="paradoks">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker" data-i18n="heroKicker">IYIEC 2027 • KETAHANAN PANGAN &amp; AGRIKULTUR</div>
+            <h1 class="hero-title">THERMO-SENTRY</h1>
+            <p class="hero-question" data-i18n="heroQuestion">Dua kotak berangkat panas 66°C. Mengapa satunya basi sebelum jam makan?</p>
+            <p style="color: var(--ink-dim); font-size: 1.01rem; margin: 0 0 12px;" data-i18n-html="heroP1">
+              Di Indonesia, <strong>30–50% hasil panen petani cepat rusak</strong> karena desa kekurangan gudang dingin, sementara makanan matang Program Makan Bergizi Gratis (MBG) dalam kotak plastik biasa <strong>jatuh ke zona bahaya bakteri hanya dalam 19 menit</strong>.
+            </p>
+            <p style="color: var(--ink-dim); font-size: 0.96rem; margin: 0;" data-i18n-html="heroP2">
+              <strong>THERMO-SENTRY</strong> menyambung hulu dan hilir secara alami: ruang dingin tenaga surya di desa, kotak makanan <strong>100% tanpa listrik</strong> berlapis bahan limbah sawit penahan panas &gt;60°C selama 5 jam, dan cek kesegaran instan memakai kamera HP guru tanpa internet.
+            </p>
+
+            <div class="summary-callout" data-i18n-html="heroCallout">
+              <strong>Inti gagasannya:</strong> Bayangkan <em>termos pintar dari limbah sawit</em> yang menjaga makanan tetap panas aman 5 jam tanpa colokan atau baterai, ditambah stiker warna yang difoto HP guru untuk memastikan makanan benar-benar layak konsumsi.
+            </div>
+
+            <div class="btn-row">
+              <a href="#simulasi" class="btn primary" data-i18n="ctaSim">Coba Lab Simulasi Suhu →</a>
+              <a href="#arsitektur" class="btn" data-i18n="ctaLayers">Bedah 3 Lapisan Sistem</a>
+              <a href="#edge-cv" class="btn" data-i18n="ctaCv">Coba Scan HP Guru</a>
+            </div>
+
+            <div class="meta-line">
+              <span data-i18n="metaAuthor">FERRY RIZKY KURNIAWAN • TEKNIK KOMPUTER UB</span>
+              <span>•</span>
+              <span data-i18n="metaSim">SIMULASI NUMERIK TERVERIFIKASI (Δt = 1 s)</span>
+            </div>
+          </div>
+
+          <!-- Interactive Paradox Cross-Section Demonstrator -->
+          <div class="paradox-stage">
+            <div class="stage-top">
+              <span class="badge lime" data-i18n="stageBadge">Demonstrasi Paradoks Dua Kotak</span>
+              <span class="mono" id="heroVerdictTag" style="font-size: 0.72rem; font-weight: 700; color: var(--emerald);">LULUS WHO &amp; PERMENKES 2/2023</span>
+            </div>
+
+            <div class="scenario-tabs" role="tablist" aria-label="Pilih skenario kotak">
+              <button class="btn sm lime active" data-hero-scene="ts28" data-i18n="tabTs28" type="button">THERMO-SENTRY (28°C)</button>
+              <button class="btn sm danger" data-hero-scene="pp" data-i18n="tabPp" type="button">Kotak Plastik PP</button>
+              <button class="btn sm amber" data-hero-scene="ins" data-i18n="tabIns" type="button">Insulasi Busa 2,5 cm</button>
+              <button class="btn sm" data-hero-scene="ts23" data-i18n="tabTs23" type="button">Stress Test Hujan (23°C)</button>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="paradoxCanvas" width="600" height="310" aria-label="Visualisasi penampang kotak makanan dan aliran panas"></canvas>
+            </div>
+
+            <div class="readout-row">
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="roTemp4h">Suhu Inti @ 4 Jam</div>
+                <div class="readout-val val-safe" id="heroTemp4h">60,5°C (Aman)</div>
+              </div>
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="roDur60">Tahan di Atas 60°C</div>
+                <div class="readout-val val-safe" id="heroDur60">5,12 jam (308 mnt)</div>
+              </div>
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="roRisk">Risiko B. cereus</div>
+                <div class="readout-val val-safe" id="heroRisk">TERCEGAH • Laten 31,2%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column KPI Strip -->
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi1Label">Ketahanan Panas Aman (&gt;60°C)</div>
+            <div class="kpi-value" data-i18n="kpi1Val">5,12 jam</div>
+            <div class="kpi-desc" data-i18n="kpi1Desc">16× lebih lama dari kotak plastik biasa (19 mnt); tetap lulus 4,32 jam saat hujan dingin 23°C.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi2Label">Biaya Proteksi per Porsi MBG</div>
+            <div class="kpi-value" data-i18n="kpi2Val">Rp82 / porsi</div>
+            <div class="kpi-desc" data-i18n="kpi2Desc">Hanya ≤0,82% dari anggaran makan; hemat 74–89% dibanding truk aktif atau kotak IoT.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi3Label">Kelayakan Cold Hub Desa</div>
+            <div class="kpi-value" data-i18n="kpi3Val">1,46× – 1,83×</div>
+            <div class="kpi-desc" data-i18n="kpi3Desc">Rasio DSCR bankable (payback 2,37 thn) tanpa baterai lithium-ion mahal.</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="kpi4Label">Dampak Global &amp; SDGs</div>
+            <div class="kpi-value" data-i18n="kpi4Val">5 Pilar SDGs</div>
+            <div class="kpi-desc" data-i18n="kpi4Desc">SDG 2, 7, 8, 12.3 &amp; 13 • model terbuka bagi 466 juta anak penerima makan sekolah dunia.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 02: ARSITEKTUR 3 LAPISAN & ANATOMI KOTAK (EXPLODED VIEW)
+         ==================================================================== -->
+    <section class="section" id="arsitektur">
+      <div class="container">
+        <div class="kicker" data-i18n="m2Kicker">MODUL 02 • ARSITEKTUR HULU–TRANSIT–HILIR</div>
+        <h2 class="section-title" data-i18n="m2Title">Bagaimana Sistem Bekerja dari Kebun Petani ke Meja Siswa?</h2>
+        <p class="section-lead" data-i18n-html="m2Lead">
+          Alih-alih menaruh elektronik mahal di setiap kotak makanan yang mudah rusak dicuci air panas, THERMO-SENTRY membagi tugas secara cerdas menjadi <strong>3 lapisan saling tersambung</strong>. Klik setiap lapisan atau geser <em>Exploded View</em> untuk membedah isi kotaknya.
+        </p>
+
+        <!-- 3-Layer Clickable Flow -->
+        <div class="layer-selector" id="layerSelector">
+          <button class="layer-tab" data-layer="1" type="button">
+            <div class="layer-num" data-i18n="l1Num">LAPISAN 1 • HULU (DESA • 2–8°C)</div>
+            <div class="layer-name" data-i18n="l1Name">Cold Hub Surya Tanpa Baterai Li-ion</div>
+            <div class="layer-sub" data-i18n="l1Sub">Menjaga sayur &amp; ikan petani segar sebelum dimasak dapur SPPG. Dikendalikan 1 unit ESP32-S3 (Rp730rb).</div>
+          </button>
+          <button class="layer-tab active" data-layer="2" type="button">
+            <div class="layer-num" data-i18n="l2Num">LAPISAN 2 • TRANSIT (JALAN • &gt;60°C)</div>
+            <div class="layer-name" data-i18n="l2Name">Kotak Pasif Bio-PCM Sawit (0% Listrik)</div>
+            <div class="layer-sub" data-i18n="l2Sub">Pelat 3,5 kg limbah sawit menahan panas &gt;60°C selama 5,12 jam. Tahan dicuci air panas &amp; bebas e-waste.</div>
+          </button>
+          <button class="layer-tab" data-layer="3" type="button">
+            <div class="layer-num" data-i18n="l3Num">LAPISAN 3 • HILIR (SEKOLAH • OFFLINE)</div>
+            <div class="layer-name" data-i18n="l3Name">Strip Warna Alami &amp; Scan HP Guru</div>
+            <div class="layer-sub" data-i18n="l3Sub">Stiker kitosan–bunga rosela berubah warna jika makanan mulai basi. HP guru memindai instan tanpa internet.</div>
+          </button>
+        </div>
+
+        <!-- Exploded Box Anatomy Studio -->
+        <div class="studio-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="badge cyan" id="studioLayerBadge">Lapisan 2 • Anatomi Kotak Pasif</span>
+                <h3 class="card-title" id="studioCanvasTitle" style="margin-top: 6px;">Bedah Lapisan Kotak THERMO-SENTRY (20 Ompreng)</h3>
+              </div>
+              <button class="btn sm" id="autoExplodeBtn" type="button">Animasi Bongkar</button>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="studioCanvas" width="720" height="410" aria-label="Diagram interaktif 3 lapisan dan anatomi kotak THERMO-SENTRY"></canvas>
+            </div>
+
+            <div class="studio-toolbar" id="explodeToolbar">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span data-i18n="explodeLabel">Buka Lapisan Kotak (Exploded View)</span>
+                  <strong id="explodeVal">45%</strong>
+                </div>
+                <input type="range" id="explodeSlider" min="0" max="100" value="45" />
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn sm" id="presetClosed" data-i18n="btnClosed" type="button">Tutup Rapat</button>
+                <button class="btn sm active" id="presetSplit" data-i18n="btnSplit" type="button">Urai 45%</button>
+                <button class="btn sm" id="presetFull" data-i18n="btnFull" type="button">Bongkar 100%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Card -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-header">
+                <h3 class="card-title" data-i18n="inspectorTitle">Inspektor Komponen</h3>
+                <span class="mono" style="font-size: 0.72rem; color: var(--cyan);" id="inspectorCode">PIN 04 / 06</span>
+              </div>
+
+              <div class="pin-grid" id="pinGrid">
+                <button class="pin-btn" data-pin="0" type="button"><span class="pin-id">01</span><span data-i18n="pinBtn0">Tutup &amp; Gasket</span></button>
+                <button class="pin-btn" data-pin="1" type="button"><span class="pin-id">02</span><span data-i18n="pinBtn1">Strip TVB-N</span></button>
+                <button class="pin-btn" data-pin="2" type="button"><span class="pin-id">03</span><span data-i18n="pinBtn2">20 Ompreng</span></button>
+                <button class="pin-btn active" data-pin="3" type="button"><span class="pin-id">04</span><span data-i18n="pinBtn3">Pelat SSPCM</span></button>
+                <button class="pin-btn" data-pin="4" type="button"><span class="pin-id">05</span><span data-i18n="pinBtn4">Insulasi PU</span></button>
+                <button class="pin-btn" data-pin="5" type="button"><span class="pin-id">06</span><span data-i18n="pinBtn5">Boks HDPE</span></button>
+              </div>
+
+              <div style="padding: 14px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line);">
+                <div class="mono" style="font-size: 0.68rem; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em;" id="pinRole">JANTUNG PENYIMPAN PANAS ALAMI</div>
+                <h4 style="font-family: var(--font-display); font-size: 1.08rem; margin: 4px 0 8px;" id="pinTitle">Pelat 3,5 kg Bio-PCM Sawit (SSPCM)</h4>
+                <p style="font-size: 0.88rem; color: var(--ink-dim); margin: 0;" id="pinDesc"></p>
+                <dl class="spec-dl" id="pinSpecs"></dl>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; font-size: 0.8rem; color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 10px;" data-i18n-html="zeroElecNote">
+              <strong>Keunggulan Utama:</strong> Seluruh kotak <strong>0% komponen elektronik</strong> — aman dicuci air panas setiap siang tanpa takut korsleting atau menghasilkan sampah baterai.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 03: LABORATORIUM SIMULASI PERPINDAHAN PANAS (0–6 JAM)
+         ==================================================================== -->
+    <section class="section" id="simulasi">
+      <div class="container">
+        <div class="kicker" data-i18n="m3Kicker">MODUL 03 • LABORATORIUM TERMAL INTERAKTIF</div>
+        <h2 class="section-title" data-i18n="m3Title">Buktikan Sendiri: Geser Waktu &amp; Lihat Suhu Makanan Berubah</h2>
+        <p class="section-lead" data-i18n-html="m3Lead">
+          Standar WHO dan Permenkes No. 2/2023 mewajibkan makanan matang tetap di atas <strong>60°C</strong> agar spora <em>Bacillus cereus</em> tidak membentuk racun. Geser waktu perjalanan atau ubah cuaca ke <strong>Hujan 23°C</strong> untuk melihat seberapa lama tiap jenis kotak mampu bertahan.
+        </p>
+
+        <div class="card">
+          <div class="controls-bar">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span data-i18n="simTimeLbl">Waktu Perjalanan &amp; Tunggu</span>
+                <strong id="simTimeVal">4,0 jam (240 mnt)</strong>
+              </div>
+              <input type="range" id="simTimeSlider" min="0" max="6" step="0.1" value="4.0" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span data-i18n="simMassLbl">Massa Pelat SSPCM Sawit</span>
+                <strong id="simMassVal">3,5 kg (Desain)</strong>
+              </div>
+              <input type="range" id="simMassSlider" min="0" max="4.5" step="0.5" value="3.5" />
+            </div>
+
+            <div>
+              <div class="slider-label" style="margin-bottom: 5px;"><span data-i18n="simAmbLbl">Cuaca / Suhu Luar</span></div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn sm active" id="amb28Btn" data-i18n="amb28" type="button">Tropis 28°C</button>
+                <button class="btn sm" id="amb23Btn" data-i18n="amb23" type="button">Hujan 23°C</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 6px;">
+              <button class="btn sm primary" id="simPlayBtn" type="button">▶ Putar</button>
+              <button class="btn sm" id="exportCsvBtn" data-i18n="btnCsv" type="button">Unduh CSV</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="simChartCanvas" width="1140" height="390" aria-label="Grafik simulasi suhu inti makanan dari jam 0 hingga jam 6"></canvas>
+          </div>
+
+          <div class="sim-metrics">
+            <div class="readout-chip">
+              <div class="readout-label" data-i18n="mPpLbl">Kotak Plastik PP Biasa</div>
+              <div class="readout-val val-danger" id="mPP">32,3°C</div>
+              <div style="font-size: 0.75rem; color: var(--ink-dim); margin-top: 2px;" id="mPPNote"></div>
+            </div>
+            <div class="readout-chip">
+              <div class="readout-label" data-i18n="mInsLbl">Insulasi Busa 2,5 cm</div>
+              <div class="readout-val val-warn" id="mIns">47,2°C</div>
+              <div style="font-size: 0.75rem; color: var(--ink-dim); margin-top: 2px;" id="mInsNote"></div>
+            </div>
+            <div class="readout-chip" style="border-color: var(--line-strong);">
+              <div class="readout-label">THERMO-SENTRY (SSPCM)</div>
+              <div class="readout-val val-safe" id="mTS">60,5°C</div>
+              <div style="font-size: 0.75rem; color: var(--ink-dim); margin-top: 2px;" id="mTSNote"></div>
+            </div>
+            <div class="readout-chip">
+              <div class="readout-label" data-i18n="mLatLbl">Cadangan Panas Laten SSPCM</div>
+              <div class="readout-val val-safe" id="mLatent">31,2% tersisa</div>
+              <div class="meter-bar"><div class="meter-fill" id="latentBar" style="width: 31.2%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 04: DEMO INTERAKTIF SCANNER EDGE-CV SEKOLAH (OFFLINE)
+         ==================================================================== -->
+    <section class="section" id="edge-cv">
+      <div class="container">
+        <div class="kicker" data-i18n="m4Kicker">MODUL 04 • VERIFIKASI OBJEKTIF DI SEKOLAH (100% OFFLINE)</div>
+        <h2 class="section-title" data-i18n="m4Title">Coba Jadi Guru Sekolah: Pindai Strip Kesegaran Tanpa Internet</h2>
+        <p class="section-lead" data-i18n-html="m4Lead">
+          Bagaimana sekolah di desa terpencil memastikan makanan benar-benar layak dibagikan tanpa menebak-nebak dari bau? Pilih kondisi makanan dan ubah lampu ruang kelas di bawah—lihat bagaimana <strong>kartu kalibrasi 4 warna</strong> mengoreksi cahaya kamera HP biasa secara otomatis.
+        </p>
+
+        <div class="grid-2">
+          <!-- Left: Controls + Phone Mockup -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="cvCard1">Simulasi Kamera HP Guru</h3>
+              <span class="badge cyan" data-i18n="cvBadge1">Latensi &lt; 350 ms • Tanpa Sinyal</span>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <div class="mono" style="font-size: 0.68rem; color: var(--ink-dim); margin-bottom: 6px; text-transform: uppercase;" data-i18n="cvStep1Lbl">1. Pilih Kondisi Kesegaran Makanan:</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button class="btn sm lime active" data-cv-state="fresh" data-i18n="cvFreshBtn" type="button">Segar &amp; Aman (ΔE* 2,8)</button>
+                <button class="btn sm amber" data-cv-state="warn" data-i18n="cvWarnBtn" type="button">Mulai Menurun (ΔE* 8,4)</button>
+                <button class="btn sm danger" data-cv-state="spoiled" data-i18n="cvSpoiledBtn" type="button">Basi / TVB-N Tinggi (ΔE* 16,9)</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div class="mono" style="font-size: 0.68rem; color: var(--ink-dim); margin-bottom: 6px; text-transform: uppercase;" data-i18n="cvStep2Lbl">2. Ubah Pencahayaan Ruang Kelas (Uji Anti-Bias):</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button class="btn sm active" data-cv-light="day" data-i18n="cvLightDay" type="button">Siang Terang (5500K)</button>
+                <button class="btn sm" data-cv-light="warm" data-i18n="cvLightWarm" type="button">Lampu Kuning (2700K)</button>
+                <button class="btn sm" data-cv-light="dim" data-i18n="cvLightDim" type="button">Kelas Redup 3T</button>
+              </div>
+            </div>
+
+            <div class="phone-mockup">
+              <div class="phone-status">
+                <span data-i18n="phoneMode">OFFLINE MODE • SQLITE READY</span>
+                <span id="cvLatency">LATENSI: 248 ms</span>
+              </div>
+              <div class="canvas-frame" style="border-color: rgba(0, 232, 189, 0.25);">
+                <canvas id="edgeCvCanvas" width="520" height="230" aria-label="Simulasi pemindaian strip bio-indikator dan kalibrasi 4 warna"></canvas>
+              </div>
+              <div class="phone-verdict safe" id="cvVerdictBox">
+                <div>
+                  <div class="mono" style="font-size: 0.68rem; opacity: 0.85;" data-i18n="cvVerdictSub">KEPUTUSAN OTOMATIS EDGE-CV</div>
+                  <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;" id="cvVerdictTitle">AMAN — SIAP DIBAGIKAN</div>
+                  <div style="font-size: 0.78rem; opacity: 0.9;" id="cvVerdictAction"></div>
+                </div>
+                <div class="mono" style="text-align: right;">
+                  <div style="font-size: 0.65rem; opacity: 0.8;" data-i18n="cvScoreLbl">SKOR ΔE*</div>
+                  <div style="font-size: 1.3rem; font-weight: 700;" id="cvDeltaE">2,84</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 5-Step Pipeline & Tamper-Evident Log -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="cvCard2">Alur Kerja 5 Tahap &amp; Audit Anti-Palsu</h3>
+              <span class="badge lime">CIELAB + SHA-256</span>
+            </div>
+
+            <div class="pipeline-list" id="cvPipelineList">
+              <div class="pipe-step" id="pipe1">
+                <span class="pipe-code">G1</span>
+                <div>
+                  <div class="pipe-title" data-i18n="p1Title">Deteksi QR &amp; Pelurusan Sudut (Homography)</div>
+                  <div class="pipe-desc" data-i18n="p1Desc">Membaca ID batch dapur SPPG &amp; meluruskan foto miring hingga ±35°.</div>
+                </div>
+                <span class="badge cyan">68 ms</span>
+              </div>
+              <div class="pipe-step" id="pipe2">
+                <span class="pipe-code">G2</span>
+                <div>
+                  <div class="pipe-title" data-i18n="p2Title">Koreksi Cahaya 4-Patch (Affine 3×3)</div>
+                  <div class="pipe-desc" id="pipe2Desc"></div>
+                </div>
+                <span class="badge cyan">52 ms</span>
+              </div>
+              <div class="pipe-step" id="pipe3">
+                <span class="pipe-code">G3</span>
+                <div>
+                  <div class="pipe-title" data-i18n="p3Title">Konversi Warna Standar CIELAB ΔE*</div>
+                  <div class="pipe-desc" data-i18n="p3Desc">Menghitung jarak perubahan warna strip terhadap acuan segar (t = 0).</div>
+                </div>
+                <span class="badge cyan">44 ms</span>
+              </div>
+              <div class="pipe-step" id="pipe4">
+                <span class="pipe-code">G4</span>
+                <div>
+                  <div class="pipe-title" data-i18n="p4Title">Keputusan AI Ringan di HP (Embedded ML)</div>
+                  <div class="pipe-desc" id="pipe4Desc"></div>
+                </div>
+                <span class="badge lime" id="pipe4Badge">AMAN</span>
+              </div>
+              <div class="pipe-step" id="pipe5">
+                <span class="pipe-code">G5</span>
+                <div>
+                  <div class="pipe-title" data-i18n="p5Title">Kunci Log Berantai SHA-256 (Anti-Manipulasi)</div>
+                  <div class="pipe-desc" data-i18n="p5Desc">Disimpan di HP lalu otomatis terkirim ke dasbor BGN/BPOM saat ada sinyal.</div>
+                </div>
+                <span class="badge cyan">LOCKED</span>
+              </div>
+            </div>
+
+            <div class="mono" style="font-size: 0.68rem; color: var(--ink-dim); margin-top: 14px; text-transform: uppercase;" data-i18n="jsonLbl">Pratinjau Bukti Audit Digital (Hash-Chained JSON):</div>
+            <div class="json-box" id="cvJsonLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 05: EKONOMI, COLD HUB DESA & 5 PILAR SDGs
+         ==================================================================== -->
+    <section class="section" id="ekonomi">
+      <div class="container">
+        <div class="kicker" data-i18n="m5Kicker">MODUL 05 • KELAYAKAN EKONOMI &amp; DAMPAK SDGs</div>
+        <h2 class="section-title" data-i18n="m5Title">Murah untuk Negara, Menguntungkan Desa, dan Ramah Iklim</h2>
+        <p class="section-lead" data-i18n-html="m5Lead">
+          Teknologi hebat tidak akan terpakai jika mahal. Hitung sendiri penghematan anggaran dapur SPPG dan uji ketahanan keuangan <strong>Solar-Thermal Cold Hub Desa</strong> meski kunjungan petani turun 30%.
+        </p>
+
+        <div class="grid-2">
+          <!-- Left: Portion Cost & Savings Calculator -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="econCard1">Perbandingan Biaya Proteksi per Porsi</h3>
+              <span class="badge lime" data-i18n="econSaveBadge">Hemat 74–89%</span>
+            </div>
+
+            <div class="cost-bar-item">
+              <div class="cost-bar-top">
+                <span><strong data-i18n="cost1Title">Armada Truk Berpemanas/Pendingin Aktif</strong></span>
+                <span class="mono" style="color: var(--vermilion); font-weight: 700;" data-i18n="cost1Val">Rp750 / porsi</span>
+              </div>
+              <div class="cost-track"><div class="cost-fill" style="width: 100%; background: var(--vermilion);"></div></div>
+              <div style="font-size: 0.76rem; color: var(--ink-dim); margin-top: 2px;" data-i18n="cost1Desc">CapEx Rp500–800 jt/truk, boros BBM, gagal masuk jalan sempit/3T.</div>
+            </div>
+
+            <div class="cost-bar-item">
+              <div class="cost-bar-top">
+                <span><strong data-i18n="cost2Title">Kotak IoT Aktif di Setiap Boks (ESP32+Baterai)</strong></span>
+                <span class="mono" style="color: var(--amber); font-weight: 700;" data-i18n="cost2Val">Rp315 / porsi</span>
+              </div>
+              <div class="cost-track"><div class="cost-fill" style="width: 42%; background: var(--amber);"></div></div>
+              <div style="font-size: 0.76rem; color: var(--ink-dim); margin-top: 2px;" data-i18n="cost2Desc">Rentan rusak dicuci air panas, beban cas massal, picu sampah baterai.</div>
+            </div>
+
+            <div class="cost-bar-item">
+              <div class="cost-bar-top">
+                <span><strong data-i18n="cost3Title">THERMO-SENTRY (Pasif Bio-PCM + Edge-CV)</strong></span>
+                <span class="mono" style="color: var(--emerald); font-weight: 700;" data-i18n="cost3Val">Rp82 / porsi</span>
+              </div>
+              <div class="cost-track"><div class="cost-fill" style="width: 11%; background: var(--grad-accent);"></div></div>
+              <div style="font-size: 0.76rem; color: var(--ink-dim); margin-top: 2px;" data-i18n="cost3Desc">Kotak &amp; SSPCM Rp28/porsi + Strip QR Rp54/porsi + Aplikasi HP Rp0 (≤0,82% anggaran MBG).</div>
+            </div>
+
+            <div style="margin-top: 18px; padding: 14px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line);">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span data-i18n="sppgSliderLbl">Simulasi Skala 1 Dapur SPPG (220 hari/thn)</span>
+                  <strong id="sppgPorsiVal">3.000 porsi / hari</strong>
+                </div>
+                <input type="range" id="sppgPorsiSlider" min="1000" max="10000" step="500" value="3000" />
+              </div>
+              <div class="readout-row" style="grid-template-columns: 1fr 1fr; margin-top: 10px;">
+                <div class="readout-chip" style="background: var(--bg-card-solid);">
+                  <div class="readout-label" data-i18n="saveTruckLbl">Hemat vs Truk Aktif / Thn</div>
+                  <div class="readout-val val-safe" id="saveTruck">Rp440,9 juta</div>
+                </div>
+                <div class="readout-chip" style="background: var(--bg-card-solid);">
+                  <div class="readout-label" data-i18n="saveIotLbl">Hemat vs Kotak IoT / Thn</div>
+                  <div class="readout-val val-safe" id="saveIot">Rp153,8 juta</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Cold Hub 2.5 Ton Financial Resilience Simulator -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="econCard2">Ketahanan Keuangan Cold Hub Desa (2,5 Ton)</h3>
+              <span class="badge cyan" data-i18n="capexBadge">CapEx Rp185 Juta</span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;">
+              <button class="btn sm active" data-fin="blended" data-i18n="finBtnBlended" type="button">Blended (80% KUR + 20% Hibah)</button>
+              <button class="btn sm" data-fin="base" data-i18n="finBtnBase" type="button">Basis (100% KUR Hijau)</button>
+              <button class="btn sm amber" data-fin="stress" data-i18n="finBtnStress" type="button">Stress Test (Petani -30%)</button>
+            </div>
+
+            <div class="readout-row" style="margin-top: 0; margin-bottom: 12px;">
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="finDscrLbl">Rasio DSCR</div>
+                <div class="readout-val val-safe" id="finDscr">1,83× (Sangat Layak)</div>
+              </div>
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="finPayLbl">Balik Modal (Payback)</div>
+                <div class="readout-val val-safe" id="finPayback">2,37 tahun</div>
+              </div>
+              <div class="readout-chip">
+                <div class="readout-label" data-i18n="finSurLbl">Surplus Kas BUMDes / Thn</div>
+                <div class="readout-val val-safe" id="finSurplus">Rp35,29 juta</div>
+              </div>
+            </div>
+
+            <table class="eng-table" aria-label="Ringkasan arus kas tahunan Cold Hub">
+              <thead>
+                <tr>
+                  <th data-i18n="tblCol1">Komponen Arus Kas (per Tahun)</th>
+                  <th class="num" data-i18n="tblCol2">Nilai</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="tblRow1">Kontrak Jangkar Dapur SPPG (40 peti × Rp6rb × 220 hr)</td>
+                  <td class="num" id="finSppg">Rp52.800.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n="tblRow2">Layanan CaaS Petani &amp; Nelayan (Rp6,5rb/peti/hari)</td>
+                  <td class="num" id="finFarmer">Rp87.750.000</td>
+                </tr>
+                <tr>
+                  <td data-i18n="tblRow3">Biaya Operasional BUMDes &amp; Sinking Fund (OpEx)</td>
+                  <td class="num">(Rp62.550.000)</td>
+                </tr>
+                <tr>
+                  <td data-i18n="tblRow4">Cicilan Kredit KUR Hijau (6%/thn, tenor 4 tahun)</td>
+                  <td class="num" id="finDebt">(Rp42.710.000)</td>
+                </tr>
+                <tr class="hl">
+                  <td><span data-i18n="tblRow5">Surplus Kas Bersih BUMDes (Akumulasi 5 Thn:</span> <span id="fin5y">Rp219,16 jt</span>)</td>
+                  <td class="num" id="finNet">Rp35.290.000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5 SDGs Impact Strip -->
+        <div class="sdg-grid">
+          <div class="sdg-card" style="--sdg-color: #d99b00;">
+            <div class="sdg-num">SDG 2</div>
+            <div class="sdg-title" data-i18n="sdg2T">Tanpa Kelaparan &amp; Gizi Aman</div>
+            <div class="sdg-text" data-i18n="sdg2D">Menjaga pangan MBG &gt;60°C selama 5,12 jam hingga 3T dan menjadi model bagi 466 juta anak penerima makan sekolah dunia (WFP, 2024).</div>
+          </div>
+          <div class="sdg-card" style="--sdg-color: #16a34a;">
+            <div class="sdg-num">SDG 7</div>
+            <div class="sdg-title" data-i18n="sdg7T">Energi Bersih &amp; Terjangkau</div>
+            <div class="sdg-text" data-i18n="sdg7D">Pendinginan surya tanpa baterai lithium-ion plus aktivasi ulang pelat SSPCM memakai panas sisa dapur SPPG nyaris nol energi baru.</div>
+          </div>
+          <div class="sdg-card" style="--sdg-color: #0b7a68;">
+            <div class="sdg-num">SDG 8</div>
+            <div class="sdg-title" data-i18n="sdg8T">Ekonomi Desa Inklusif</div>
+            <div class="sdg-text" data-i18n="sdg8D">Layanan CaaS membebaskan 50–100 petani/klaster dari modal awal sambil mencetak surplus BUMDes Rp219,16 jt/5 tahun.</div>
+          </div>
+          <div class="sdg-card" style="--sdg-color: #b06a00;">
+            <div class="sdg-num">SDG 12.3</div>
+            <div class="sdg-title" data-i18n="sdg12T">Pangkas 50% Susut Pangan</div>
+            <div class="sdg-text" data-i18n="sdg12D">Memangkas susut hulu 30–50% dan mengolah limbah sawit &amp; kitin menjadi material bernilai tambah, memutus rugi Rp213–551 T/thn.</div>
+          </div>
+          <div class="sdg-card" style="--sdg-color: #2563eb;">
+            <div class="sdg-num">SDG 13</div>
+            <div class="sdg-title" data-i18n="sdg13T">Aksi Dekarbonisasi Iklim</div>
+            <div class="sdg-text" data-i18n="sdg13D">Menekan emisi metana limbah pangan (8–10% GRK global; UNEP, 2024) sekaligus menghilangkan emisi diesel dan limbah baterai.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 06: TANYA JAWAB
+         ==================================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="kicker" data-i18n="m6Kicker">MODUL 06 • PERTANYAAN UMUM &amp; VALIDASI PAKAR</div>
+        <h2 class="section-title" data-i18n="m6Title">Masih Penasaran? Ini Jawaban Jujur di Balik Desainnya</h2>
+        <p class="section-lead" data-i18n="m6Lead">
+          Dirangkum dari pertanyaan paling sering muncul dari masyarakat umum maupun uji kritis profesor teknik termal, mikrobiologi pangan, dan ekonomi pembangunan.
+        </p>
+
+        <div class="faq-grid" id="faqGrid">
+          <div class="faq-item open">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q1Tag">Q01 • KEAMANAN MATERIAL</span>
+                <span class="faq-q" data-i18n="q1Q">Apakah bahan sawit di dalam kotak bisa bocor dan mengenai makanan anak?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q1A">Tidak. Pertama, asam palmitat bersifat non-toksik dan pori mikro biochar cangkang sawit mengunci wujud cairnya seperti spons padat (<em>shape-stabilized</em>). Kedua, pelat tersebut dibungkus ganda dalam wadah HDPE/aluminium <em>food-grade</em> tersegel panas yang tidak pernah bersentuhan langsung dengan makanan di dalam ompreng.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q2Tag">Q02 • OPERASIONAL DAPUR</span>
+                <span class="faq-q" data-i18n="q2Q">Bagaimana cara memanaskan ulang pelat sawit setiap pagi? Boros listrik tidak?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q2A">Sama sekali tidak butuh listrik atau kompor tambahan. Pelat SSPCM hanya perlu dipanaskan hingga ±67°C selama 30–45 menit, cukup dengan merendamnya di bak uap (<em>steam bath</em>) atau air panas sisa proses memasak massal dapur SPPG setiap dini hari.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q3Tag">Q03 • KONDISI WILAYAH 3T</span>
+                <span class="faq-q" data-i18n="q3Q">Bagaimana jika sekolah di daerah terpencil tidak ada sinyal internet dan pakai HP murah?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q3A">Aplikasi <em>Edge-CV</em> dirancang <strong>100% offline-first</strong> dengan ukuran model AI &lt;2 MB sehingga berjalan lancar (&lt;350 ms) pada HP Android RAM 3–4 GB tanpa internet. Kartu 4 warna otomatis mengoreksi cahaya dan kamera, lalu log SHA-256 tersimpan lokal dan terkirim otomatis saat sinyal tersedia.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q4Tag">Q04 • ARSITEKTUR TEKNIK KOMPUTER</span>
+                <span class="faq-q" data-i18n="q4Q">Mengapa tidak memasang sensor suhu IoT langsung di setiap kotak makanan?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q4A">Memasang mikrokontroler dan baterai pada jutaan kotak adalah jebakan <em>over-engineering</em>: biaya melonjak hampir 4× lipat (Rp315/porsi), mudah rusak dicuci air panas harian, menyulitkan pengisian daya ratusan kotak per dapur, dan memicu gunungan sampah baterai. Prinsip <em>Zero-Electronics-on-Box</em> memecahkan semuanya.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q5Tag">Q05 • KEBERLANJUTAN BISNIS DESA</span>
+                <span class="faq-q" data-i18n="q5Q">Banyak bantuan gudang dingin desa berakhir mangkrak. Mengapa THERMO-SENTRY berbeda?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q5A">Dua penyebab utama mangkrak langsung ditutup: (1) tanpa diesel atau baterai Li-ion yang mahal perawatannya, melainkan baterai termal surya; dan (2) dapur SPPG MBG menjadi pembeli jangkar tetap (220 hari/tahun) sehingga arus kas BUMDes tetap aman (DSCR 1,21×) bahkan jika setoran petani turun 30%.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <div>
+                <span class="faq-tag" data-i18n="q6Tag">Q06 • VALIDASI UAP PANAS</span>
+                <span class="faq-q" data-i18n="q6Q">Bukankah uap panas makanan di dalam kotak bisa merusak strip indikator kesegaran?</span>
+              </div>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body" data-i18n-html="q6A">Strip dipasang non-kontak di ruang atas tutup (<em>headspace</em>) dan dilapisi membran tipis <em>plant wax</em>/pati hidrofobik permeabel-gas. Lapisan ini menahan uap air agar tidak membasahi film antosianin, namun tetap meloloskan gas amina pembusukan (TVB-N) untuk memicu perubahan warna secara akurat.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 10px;">
+          <div class="brand-text">
+            <span class="brand-name">THERMO-SENTRY</span>
+            <span class="brand-sub">INDONESIA YOUTH INNOVATION ESSAY COMPETITION 2027</span>
+          </div>
+        </div>
+        <p style="margin: 0; max-width: 46ch;" data-i18n-html="footerDesc">
+          Arsitektur <em>Cyber-Physical</em> Rantai Termal Pasif Dwi-Pita Berbasis Bio-PCM Sawit dan <em>Edge-Colorimetric Vision</em> untuk Memutus Susut Pangan Pascapanen serta Risiko <em>Time-Temperature Abuse</em> pada Distribusi Gizi Nasional.
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading" data-i18n="footerAuthorH">Penulis &amp; Afiliasi</h4>
+        <p style="margin: 0;" data-i18n-html="footerAuthor">
+          <strong>Ferry Rizky Kurniawan</strong><br />
+          Program Studi Teknik Komputer<br />
+          Fakultas Ilmu Komputer<br />
+          Universitas Brawijaya • 2027
+        </p>
+      </div>
+      <div>
+        <h4 class="footer-heading" data-i18n="footerDataH">Basis Data &amp; Standar Rujukan</h4>
+        <p style="margin: 0;" data-i18n="footerData">
+          ARPI (2025) • Kementerian PPN/Bappenas (2021) • WHO (2006) &amp; Permenkes No. 2/2023 • Perpres No. 83/2024 &amp; No. 12/2025 • UNEP (2024) • WFP (2024) • 28 Referensi APA Edisi ke-7.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Corner Live Thermal Monitor (Collapsed by default) -->
+  <aside class="scope-dock collapsed" id="scopeDock" aria-label="Monitor Sinyal Termal Langsung">
+    <div class="scope-head" id="scopeToggle">
+      <span>● THERMO-SCOPE LIVE</span>
+      <span id="scopeCollapseIcon">+</span>
+    </div>
+    <div class="scope-body">
+      <div class="scope-screen">
+        <canvas id="scopeCanvas" width="222" height="74"></canvas>
+      </div>
+      <div class="scope-btns">
+        <button class="scope-btn active" data-scope="ts28" data-i18n="scBtn1" type="button">28°C AMAN</button>
+        <button class="scope-btn" data-scope="ts23" data-i18n="scBtn2" type="button">23°C HUJAN</button>
+        <button class="scope-btn" data-scope="pp" data-i18n="scBtn3" type="button">PP BAHAYA</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
