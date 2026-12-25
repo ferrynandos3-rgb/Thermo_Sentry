@@ -85,14 +85,14 @@
   const I18N = {
     id: {
       pageTitle: 'THERMO-SENTRY — Studio Interaktif Rantai Termal Pasif Bio-PCM & Edge-CV',
-      brushOn: 'Kuas: Aktif', brushOff: 'Kuas: Mati', themeLight: 'Terang', themeDark: 'Gelap',
+      brushOn: 'Kuas: Aktif', brushOff: 'Kuas: Mati', themeToDark: 'Beralih ke Mode Gelap', themeToLight: 'Beralih ke Mode Terang',
       animStart: 'Animasi Bongkar', animStop: 'Hentikan Animasi', btnPlay: '▶ Putar', btnPause: '❚❚ Jeda'
     },
     en: {
       pageTitle: 'THERMO-SENTRY — Interactive Passive Bio-PCM & Edge-CV Thermal Chain Studio',
       brandSub: 'PASSIVE THERMAL CHAIN • IYIEC 2027',
       navParadox: 'Paradox', navLayers: '3 Layers', navSim: 'Thermal Lab', navCv: 'Teacher Phone Demo', navEcon: 'Cost & SDGs', navFaq: 'Q&A',
-      brushOn: 'Brush: On', brushOff: 'Brush: Off', themeLight: 'Light', themeDark: 'Dark',
+      brushOn: 'Brush: On', brushOff: 'Brush: Off', themeToDark: 'Switch to Dark Mode', themeToLight: 'Switch to Light Mode',
       heroKicker: 'IYIEC 2027 • FOOD SECURITY & AGRICULTURE',
       heroQuestion: 'Two meal boxes depart hot at 66°C. Why does one spoil before lunchtime?',
       heroP1: 'In Indonesia, <strong>30–50% of smallholder harvests spoil</strong> due to rural cold-chain deficits, while cooked meals for the National Free Nutritious Meal Program (MBG) inside ordinary plastic boxes <strong>drop into the bacterial danger zone in just 19 minutes</strong>.',
@@ -210,7 +210,7 @@
     });
     document.getElementById('langIdSpan').className = lang === 'id' ? 'lang-active' : 'lang-dim';
     document.getElementById('langEnSpan').className = lang === 'en' ? 'lang-active' : 'lang-dim';
-    document.getElementById('themeLabel').textContent = isDark() ? dict.themeDark : dict.themeLight;
+    syncThemeBtnA11y();
     document.getElementById('brushLabel').textContent = brushEnabled ? dict.brushOn : dict.brushOff;
     document.getElementById('autoExplodeBtn').textContent = autoExplode ? dict.animStop : dict.animStart;
     simPlayBtn.textContent = simPlaying ? dict.btnPause : dict.btnPlay;
@@ -337,10 +337,16 @@
   const langToggle = document.getElementById('langToggle');
   const scrollBar = document.getElementById('scrollProgress');
 
+  function syncThemeBtnA11y() {
+    const label = isDark() ? I18N[lang].themeToLight : I18N[lang].themeToDark;
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+  }
+
   themeToggle.addEventListener('click', () => {
     const next = isDark() ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    document.getElementById('themeLabel').textContent = next === 'dark' ? I18N[lang].themeDark : I18N[lang].themeLight;
+    syncThemeBtnA11y();
     if (window.TS3D) window.TS3D.setTheme(next === 'dark');
     redrawAllCanvases();
   });

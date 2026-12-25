@@ -382,6 +382,47 @@ main { padding-top: 78px; }
 .lang-active { color: var(--lime); font-weight: 700; }
 .lang-dim { color: var(--ink-faint); font-weight: 400; }
 
+/* Aesthetic Liquid Glass Sun / Moon Theme Button */
+.theme-icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.theme-svg {
+  position: absolute;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.icon-sun {
+  color: #c97a06;
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.icon-moon {
+  color: #b8f444;
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.55);
+}
+
+[data-theme="dark"] .icon-sun {
+  opacity: 0;
+  transform: rotate(70deg) scale(0.55);
+}
+
+[data-theme="dark"] .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-btn:hover .icon-sun { transform: rotate(22deg) scale(1.08); }
+[data-theme="dark"] .theme-icon-btn:hover .icon-moon { transform: rotate(-14deg) scale(1.08); }
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -499,10 +540,10 @@ main { padding-top: 78px; }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.75rem, 2.75vw, 2.55rem);
-  line-height: 1.05;
-  letter-spacing: -0.028em;
-  margin: 0 0 12px;
+  font-size: clamp(1.65rem, 2.35vw, 2.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  margin: 0 0 14px;
   white-space: nowrap;
 }
 
@@ -712,8 +753,8 @@ input[type="range"]::-moz-range-thumb {
 .hero-grid > *, .grid-2 > *, .studio-grid > * { min-width: 0; }
 .hero-grid {
   display: grid;
-  grid-template-columns: 0.98fr 1.12fr;
-  gap: clamp(26px, 3.6vw, 48px);
+  grid-template-columns: 0.96fr 1.10fr;
+  gap: clamp(36px, 4.8vw, 68px);
   align-items: start;
 }
 
@@ -1209,8 +1250,9 @@ input[type="range"]::-moz-range-thumb {
   .brand { gap: 6px; min-width: 0; }
   .brand-name { font-size: 0.70rem; letter-spacing: -0.04em; }
   .brand-mark { width: 26px; height: 26px; border-radius: 50%; }
-  .topbar-controls { gap: 4px; }
+  .topbar-controls { gap: 5px; }
   .ctrl-pill { padding: 4px 7px; font-size: 0.63rem; gap: 4px; }
+  .theme-icon-btn { width: 30px; height: 30px; padding: 0; }
   .menu-toggle { width: 30px; height: 30px; font-size: 0.9rem; }
   #brushToggle { display: none; }
   .eng-table { display: block; overflow-x: auto; }
