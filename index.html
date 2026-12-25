@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +43,7 @@
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <a href="#paradoks" class="active" data-i18n="navParadox">Paradoks</a>
-        <a href="#arsitektur" data-i18n="navLayers">3 Lapisan</a>
+        <a href="#arsitektur" data-i18n="navLayers">Komponen</a>
         <a href="#simulasi" data-i18n="navSim">Lab Suhu</a>
         <a href="#edge-cv" data-i18n="navCv">Demo HP Guru</a>
         <a href="#ekonomi" data-i18n="navEcon">Biaya &amp; SDGs</a>
@@ -60,7 +60,7 @@
           <span style="opacity:0.45;">/</span>
           <span id="langEnSpan" class="lang-dim">EN</span>
         </button>
-        <button class="ctrl-pill theme-icon-btn" id="themeToggle" type="button" aria-label="Beralih ke Mode Gelap" title="Beralih ke Mode Gelap">
+        <button class="ctrl-pill theme-icon-btn" id="themeToggle" type="button" aria-label="Beralih ke Mode Terang" title="Beralih ke Mode Terang">
           <svg class="theme-svg icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.22"></circle>
             <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
@@ -77,7 +77,7 @@
 
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Menu Navigasi Seluler">
     <a href="#paradoks" class="active" data-i18n="navParadox">Paradoks</a>
-    <a href="#arsitektur" data-i18n="navLayers">3 Lapisan</a>
+    <a href="#arsitektur" data-i18n="navLayers">Komponen</a>
     <a href="#simulasi" data-i18n="navSim">Lab Suhu</a>
     <a href="#edge-cv" data-i18n="navCv">Demo HP Guru</a>
     <a href="#ekonomi" data-i18n="navEcon">Biaya &amp; SDGs</a>
@@ -226,8 +226,24 @@
             <div class="canvas-frame studio-stage-frame">
               <div id="threeViewport" class="three-viewport" aria-label="Model 3D Interaktif THERMO-SENTRY 360 derajat">
                 <div class="three-loading" id="threeLoading" data-i18n="loading3d">Memuat model 3D Blender PBR…</div>
+                <div class="three-callout-layer" id="threeCalloutLayer" aria-hidden="true">
+                  <svg class="three-callout-svg" id="threeCalloutSvg" preserveAspectRatio="none">
+                    <polyline id="calloutLineShadow" class="callout-line-shadow" points="" />
+                    <polyline id="calloutLine" class="callout-line" points="" />
+                    <circle id="calloutPulse" class="callout-pulse" cx="-40" cy="-40" r="12" />
+                    <circle id="calloutDotOuter" class="callout-dot-outer" cx="-40" cy="-40" r="6" />
+                    <circle id="calloutDot" class="callout-dot" cx="-40" cy="-40" r="3" />
+                  </svg>
+                  <div class="three-callout-card" id="threeCalloutCard">
+                    <span class="callout-num" id="calloutNum">02</span>
+                    <div class="callout-meta">
+                      <div class="callout-name" id="calloutName">Strip TVB-N &amp; QR 4-Patch</div>
+                      <div class="callout-mat" id="calloutMat">Kitosan + PVA + Antosianin Rosela</div>
+                    </div>
+                  </div>
+                </div>
                 <div class="three-hud-top">
-                  <span class="three-chip" data-i18n="hudOrbitHint">360° INTERAKTIF • SERET UNTUK PUTAR • SCROLL ZOOM</span>
+                  <span class="three-chip" data-i18n="hudOrbitHint">360° INTERAKTIF • SERET UNTUK PUTAR • KLIK KOMPONEN</span>
                 </div>
                 <div class="three-hud-bottom">
                   <button class="three-hud-btn active" id="btnAutoSpin" type="button" data-i18n="btnAutoSpin">⟳ Putar Otomatis</button>
@@ -259,22 +275,26 @@
             <div>
               <div class="card-header">
                 <h3 class="card-title" data-i18n="inspectorTitle">Inspektor Komponen</h3>
-                <span class="mono" style="font-size: 0.74rem; font-weight: 700; color: var(--cyan);" id="inspectorCode">PIN 04 / 06</span>
+                <span class="mono" style="font-size: 0.74rem; font-weight: 700; color: var(--cyan);" id="inspectorCode">KOMPONEN 02 / 06</span>
               </div>
 
               <div class="pin-grid" id="pinGrid">
                 <button class="pin-btn" data-pin="0" type="button"><span class="pin-id">01</span><span data-i18n="pinBtn0">Tutup &amp; Gasket</span></button>
-                <button class="pin-btn" data-pin="1" type="button"><span class="pin-id">02</span><span data-i18n="pinBtn1">Strip TVB-N</span></button>
+                <button class="pin-btn active" data-pin="1" type="button"><span class="pin-id">02</span><span data-i18n="pinBtn1">Strip TVB-N</span></button>
                 <button class="pin-btn" data-pin="2" type="button"><span class="pin-id">03</span><span data-i18n="pinBtn2">20 Ompreng</span></button>
-                <button class="pin-btn active" data-pin="3" type="button"><span class="pin-id">04</span><span data-i18n="pinBtn3">Pelat SSPCM</span></button>
+                <button class="pin-btn" data-pin="3" type="button"><span class="pin-id">04</span><span data-i18n="pinBtn3">Pelat SSPCM</span></button>
                 <button class="pin-btn" data-pin="4" type="button"><span class="pin-id">05</span><span data-i18n="pinBtn4">Insulasi PU</span></button>
                 <button class="pin-btn" data-pin="5" type="button"><span class="pin-id">06</span><span data-i18n="pinBtn5">Boks HDPE</span></button>
               </div>
 
-              <div class="inspector-detail">
-                <div class="mono" style="font-size: 0.71rem; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em;" id="pinRole">JANTUNG PENYIMPAN PANAS ALAMI</div>
-                <h4 style="font-family: var(--font-display); font-size: 1.12rem; line-height: 1.25; margin: 5px 0 9px;" id="pinTitle">Pelat 3,5 kg Bio-PCM Sawit (SSPCM)</h4>
-                <p style="font-size: 0.9rem; line-height: 1.65; color: var(--ink-dim); margin: 0;" id="pinDesc"></p>
+              <div class="inspector-detail" id="inspectorDetail">
+                <div class="mono" style="font-size: 0.71rem; font-weight: 700; color: var(--lime); text-transform: uppercase; letter-spacing: 0.08em;" id="pinRole">DETEKTOR KESEGARAN ALAMI</div>
+                <h4 style="font-family: var(--font-display); font-size: 1.12rem; line-height: 1.25; margin: 5px 0 8px;" id="pinTitle">Strip Bio-Indikator TVB-N + Kartu 4-Patch QR</h4>
+                <p style="font-size: 0.88rem; line-height: 1.62; color: var(--ink-dim); margin: 0;" id="pinDesc"></p>
+                <div class="material-box">
+                  <div class="material-box-label" data-i18n="matBoxLabel">Komposisi &amp; Bahan Baku Lengkap</div>
+                  <p class="material-box-text" id="pinMaterials"></p>
+                </div>
                 <dl class="spec-dl" id="pinSpecs"></dl>
               </div>
             </div>

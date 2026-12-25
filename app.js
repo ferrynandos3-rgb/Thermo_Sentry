@@ -91,7 +91,7 @@
     en: {
       pageTitle: 'THERMO-SENTRY — Interactive Passive Bio-PCM & Edge-CV Thermal Chain Studio',
       brandSub: 'PASSIVE THERMAL CHAIN • IYIEC 2027',
-      navParadox: 'Paradox', navLayers: '3 Layers', navSim: 'Thermal Lab', navCv: 'Teacher Phone Demo', navEcon: 'Cost & SDGs', navFaq: 'Q&A',
+      navParadox: 'Paradox', navLayers: 'Components', navSim: 'Thermal Lab', navCv: 'Teacher Phone Demo', navEcon: 'Cost & SDGs', navFaq: 'Q&A',
       brushOn: 'Brush: On', brushOff: 'Brush: Off', themeToDark: 'Switch to Dark Mode', themeToLight: 'Switch to Light Mode',
       heroKicker: 'IYIEC 2027 • FOOD SECURITY & AGRICULTURE',
       heroQuestion: 'Two meal boxes depart hot at 66°C. Why does one spoil before lunchtime?',
@@ -114,10 +114,11 @@
       l2Num: 'LAYER 2 • TRANSIT (ROAD • >60°C)', l2Name: 'Passive Palm Bio-PCM Box (0% Power)', l2Sub: '3.5 kg palm-waste plate holds meals >60°C for 5.12 hrs. Hot-washable and zero e-waste.',
       l3Num: 'LAYER 3 • DOWNSTREAM (SCHOOL • OFFLINE)', l3Name: 'Natural Color Strip & Teacher Phone Scan', l3Sub: 'Chitosan–roselle sticker changes color if spoilage gas rises. Any phone verifies offline in <350 ms.',
       explodeLabel: 'Open 3D Box Layers (Exploded View)', btnClosed: 'Closed', btnOpenLid: 'Open Lid', btnSplit: 'Split 45%', btnFull: 'Explode 100%',
-      loading3d: 'Loading Blender PBR 3D Model…', hudOrbitHint: '360° INTERACTIVE • DRAG TO ORBIT • SCROLL ZOOM',
+      loading3d: 'Loading Blender PBR 3D Model…', hudOrbitHint: '360° INTERACTIVE • DRAG TO ORBIT • CLICK COMPONENT',
       btnAutoSpin: '⟳ Auto Spin', btnResetCam: '⌖ Reset View',
       animStart: 'Animate Explode', animStop: 'Stop Animation',
       inspectorTitle: 'Component Inspector',
+      matBoxLabel: 'Full Material & Composition Breakdown',
       pinBtn0: 'Lid & Gasket', pinBtn1: 'TVB-N Strip', pinBtn2: '20 Meal Trays', pinBtn3: 'SSPCM Plate', pinBtn4: 'PU Insulation', pinBtn5: 'HDPE Shell',
       zeroElecNote: '<strong>Core Breakthrough:</strong> The delivery box contains <strong>0% electronics</strong> — safe for daily hot-water washing with zero short-circuit risk and zero battery e-waste.',
       m3Kicker: 'MODULE 03 • INTERACTIVE THERMAL LAB',
@@ -603,65 +604,267 @@
   const explodeSlider = document.getElementById('explodeSlider');
   const explodeVal = document.getElementById('explodeVal');
   const explodeToolbar = document.getElementById('explodeToolbar');
-  let activeLayer = 2, activePin = 3, explodePct = 0, lidOpen = true, autoExplode = false;
+  let activeLayer = 2, activePin = 1, explodePct = 0, lidOpen = true, autoExplode = false;
 
   const PINS = [
     {
-      code: 'PIN 01 / 06',
-      id: { role: 'SEGEL PENAHAN PANAS & UAP', title: 'Tutup Boks + Gasket Silikon Food-Grade', desc: 'Berfungsi seperti tutup termos rapat agar panas dari dalam tidak cepat keluar melalui celah tutup saat dibawa kurir naik motor atau mobil (faktor jembatan termal dimodelkan konservatif 1,30×).', specs: [['Material', 'HDPE + Silikon Food-Grade'], ['Fungsi', 'Kedap udara & mudah dibuka'], ['Perawatan', 'Tahan cuci air panas'], ['Posisi', 'Bagian atas kotak']] },
-      en: { role: 'HEAT & VAPOR SEAL', title: 'Insulated Lid + Food-Grade Silicone Gasket', desc: 'Seals like a vacuum flask lid to stop convective heat loss through lid gaps during motorbike or van transit (thermal bridge conservatively modeled at 1.30×).', specs: [['Material', 'HDPE + Food-Grade Silicone'], ['Function', 'Airtight & quick-latch'], ['Maintenance', 'Hot-water washable'], ['Position', 'Top enclosure lid']] }
+      num: '01',
+      code: { id: 'KOMPONEN 01 / 06', en: 'COMPONENT 01 / 06' },
+      id: {
+        shortTitle: 'Tutup Insulasi & Gasket',
+        matTag: 'HDPE Food-Grade + PU 3 cm + Silikon',
+        role: 'SEGEL PENAHAN PANAS & UAP',
+        title: 'Tutup Insulasi Berengsel + Gasket Silikon Food-Grade',
+        desc: 'Berfungsi seperti tutup termos rapat untuk memblokir kebocoran panas konveksi dan uap dari bibir kotak saat distribusi memakai motor, mobil boks, maupun perahu di wilayah 3T.',
+        materials: 'Cangkang <strong>HDPE Food-Grade</strong> berinti <strong>busa Poliuretan (PU) kaku 30 mm</strong>, dilengkapi cincin <strong>gasket karet silikon food-grade</strong> (tahan −40°C s.d. +200°C, standar FDA/SNI) serta <strong>engsel belakang &amp; 2 pengait tekan Stainless Steel 304</strong> tahan karat.',
+        specs: [
+          ['Cangkang & Inti', 'HDPE Food-Grade + Busa PU 30 mm'],
+          ['Segel Bibir', 'Karet Silikon Food-Grade (−40 s.d. 200°C)'],
+          ['Engsel & Pengait', 'Stainless Steel 304 Tahan Karat'],
+          ['Faktor Termal', 'Jembatan Termal Dimodelkan 1,30×'],
+          ['Sanitasi', 'Tahan Cuci Air Panas 70–80°C']
+        ]
+      },
+      en: {
+        shortTitle: 'Insulated Lid & Gasket',
+        matTag: 'Food-Grade HDPE + 3 cm PU + Silicone',
+        role: 'HEAT & VAPOR SEAL',
+        title: 'Hinged Insulated Lid + Food-Grade Silicone Gasket',
+        desc: 'Seals like a vacuum flask lid to stop convective heat and steam leakage through lid gaps during motorbike, van, or rural boat delivery.',
+        materials: 'Molded <strong>food-grade HDPE shell</strong> filled with <strong>30 mm rigid polyurethane (PU) foam</strong>, paired with a continuous <strong>food-grade silicone rubber gasket</strong> (−40°C to +200°C, FDA/SNI compliant) plus corrosion-proof <strong>Stainless Steel 304 hinges &amp; dual draw latches</strong>.',
+        specs: [
+          ['Shell & Core', 'Food-Grade HDPE + 30 mm PU Foam'],
+          ['Perimeter Seal', 'Food-Grade Silicone (−40 to 200°C)'],
+          ['Hardware', 'Rust-Proof Stainless Steel 304'],
+          ['Thermal Model', 'Conservative 1.30× Thermal Bridge'],
+          ['Sanitation', '70–80°C Hot-Water Washable']
+        ]
+      }
     },
     {
-      code: 'PIN 02 / 06',
-      id: { role: 'DETEKTOR KESEGARAN ALAMI', title: 'Strip Bio-Indikator TVB-N + Kartu 4-Patch QR', desc: 'Stiker kitosan (kulit udang) & antosianin bunga rosela di ruang atas tutup (non-kontak makanan), dilindungi membran hidrofobik penahan uap. Jika makanan mulai basi, gas amina mengubah warnanya.', specs: [['Bahan', 'Kitosan + PVA + Rosela'], ['Kontak Pangan', 'Non-Kontak (Headspace)'], ['Biaya Strip', 'Rp1.080/kotak (Rp54/porsi)'], ['Limbah', 'Biodegradable (organik)']] },
-      en: { role: 'NATURAL FRESHNESS DETECTOR', title: 'TVB-N Bio-Indicator Strip + 4-Patch QR Card', desc: 'Chitosan & roselle anthocyanin film mounted non-contact in the lid headspace behind a hydrophobic vapor shield. Volatile spoilage amines shift its color irreversibly.', specs: [['Materials', 'Chitosan + PVA + Roselle'], ['Food Contact', 'Non-Contact (Headspace)'], ['Strip Cost', 'Rp1,080/box (Rp54/meal)'], ['End of Life', 'Biodegradable organic']] }
+      num: '02',
+      code: { id: 'KOMPONEN 02 / 06', en: 'COMPONENT 02 / 06' },
+      id: {
+        shortTitle: 'Strip TVB-N & QR 4-Patch',
+        matTag: 'Kitosan + PVA + Antosianin Rosela',
+        role: 'DETEKTOR KESEGARAN ALAMI',
+        title: 'Strip Bio-Indikator TVB-N + Kartu Kalibrasi 4-Patch QR',
+        desc: 'Stiker bio-sensor alami di sisi dalam tutup (non-kontak makanan) yang otomatis berubah warna saat gas amina pembusukan protein (TVB-N) meningkat, lalu dipindai kamera HP guru secara luring.',
+        materials: 'Film biopolimer <strong>Kitosan (limbah kulit udang) + PVA food-grade</strong> yang diimpregnasi <strong>pigmen antosianin alami bunga rosela (<em>Hibiscus sabdariffa</em>)</strong>, dilapisi <strong>membran hidrofobik permeabel-gas lilin nabati/pati</strong> (tahan uap air, lolos gas amina), serta <strong>kartu QR + 4 patch kalibrasi warna</strong> (Merah, Hijau, Biru, Hitam).',
+        specs: [
+          ['Matriks Sensor', 'Kitosan + PVA + Antosianin Rosela'],
+          ['Pelindung Uap', 'Membran Hidrofobik Lilin Nabati/Pati'],
+          ['Kalibrasi Optik', 'Kartu QR Batch + 4-Patch Affine 3×3'],
+          ['Kontak Pangan', '100% Non-Kontak (Headspace Tutup)'],
+          ['Biaya & Limbah', 'Rp1.080/boks (Rp54/porsi) • Organik']
+        ]
+      },
+      en: {
+        shortTitle: 'TVB-N Strip & 4-Patch QR',
+        matTag: 'Chitosan + PVA + Roselle Anthocyanin',
+        role: 'NATURAL FRESHNESS DETECTOR',
+        title: 'TVB-N Bio-Indicator Strip + 4-Patch QR Calibration Card',
+        desc: 'Natural bio-sensor sticker mounted non-contact inside the lid headspace that shifts color irreversibly when spoilage amines (TVB-N) rise, scanned offline by a teacher’s smartphone.',
+        materials: 'Biopolymer matrix of <strong>Chitosan (upcycled shrimp shells) + food-grade PVA</strong> infused with <strong>natural roselle anthocyanin pigment (<em>Hibiscus sabdariffa</em>)</strong>, shielded by a <strong>hydrophobic gas-permeable plant-wax/starch membrane</strong> (blocks steam, passes amines), mounted on a <strong>Batch QR + 4-patch calibration card</strong> (Red, Green, Blue, Black).',
+        specs: [
+          ['Sensor Film', 'Chitosan + PVA + Roselle Anthocyanin'],
+          ['Steam Shield', 'Hydrophobic Plant-Wax/Starch Membrane'],
+          ['Optical Ref', 'Batch QR + 4-Patch 3×3 Affine Card'],
+          ['Food Contact', '100% Non-Contact (Lid Headspace)'],
+          ['Cost & Waste', 'Rp1,080/box (Rp54/meal) • Biodegradable']
+        ]
+      }
     },
     {
-      code: 'PIN 03 / 06',
-      id: { role: 'MUATAN GIZI HARIAN SPPG', title: '20 Ompreng Stainless Steel 304 (7 kg Pangan)', desc: 'Tumpukan 20 wadah makan anak sekolah yang dimuat segera setelah dimasak pada suhu 66°C (kapasitas panas total C_load = 27,2 kJ/K).', specs: [['Kapasitas', '20 Porsi @ 350 g (7 kg)'], ['Wadah', '20 Ompreng SS 304 (4 kg)'], ['Suhu Muat', '66,0°C (pasca-pemorsian)'], ['Target Tiba', '>60,0°C (WHO/Permenkes)']] },
-      en: { role: 'DAILY SCHOOL MEAL PAYLOAD', title: '20 Stainless Steel 304 Trays (7 kg Meals)', desc: 'Stack of 20 hot school lunch trays loaded right after SPPG portioning at 66°C (combined thermal mass C_load = 27.2 kJ/K).', specs: [['Capacity', '20 Meals @ 350 g (7 kg)'], ['Trays', '20 SS 304 Trays (4 kg)'], ['Load Temp', '66.0°C (post-portioning)'], ['Arrival Goal', '>60.0°C (WHO Standard)']] }
+      num: '03',
+      code: { id: 'KOMPONEN 03 / 06', en: 'COMPONENT 03 / 06' },
+      id: {
+        shortTitle: '20 Ompreng SS 304',
+        matTag: 'Baja Tahan Karat AISI 304 Food-Grade',
+        role: 'MUATAN GIZI HARIAN SPPG',
+        title: '20 Ompreng Stainless Steel 304 (Beban 7 kg Pangan)',
+        desc: 'Tumpukan 20 wadah makan bergizi anak sekolah (susunan 4 kolom × 5 tingkat) yang dimuat panas langsung setelah pemorsian dapur SPPG pada suhu 66°C dan dijaga >60°C hingga tiba di kelas.',
+        materials: '<strong>Baja tahan karat austenitik AISI 304 Food-Grade</strong> (18% Kromium, 8% Nikel, bebas BPA &amp; timbal, non-reaktif terhadap kuah/masakan asam) dengan tutup individual rapat; total massa wadah 4,0 kg + 7,0 kg pangan matang (kapasitas termal C_load = 27,2 kJ/K).',
+        specs: [
+          ['Material Wadah', 'Stainless Steel AISI 304 (18Cr-8Ni)'],
+          ['Kapasitas', '20 Porsi @ 350 g (7 kg Pangan + 4 kg Tray)'],
+          ['Susunan Fisik', '4 Kolom × 5 Tingkat Rapat Konduktif'],
+          ['Suhu Muat → Tiba', '66,0°C → 60,5°C @ 4 Jam (Aman WHO)'],
+          ['Keamanan Pangan', 'Food-Grade, Bebas BPA, Tahan Sterilisasi']
+        ]
+      },
+      en: {
+        shortTitle: '20 SS 304 Meal Trays',
+        matTag: 'Food-Grade AISI 304 Stainless Steel',
+        role: 'DAILY SCHOOL MEAL PAYLOAD',
+        title: '20 Stainless Steel 304 Trays (7 kg Hot Meals)',
+        desc: 'Compact 4×5 stack of 20 school lunch trays loaded hot immediately after SPPG portioning at 66°C and held safely above 60°C until served in classrooms.',
+        materials: '<strong>Food-grade AISI 304 austenitic stainless steel</strong> (18% Chromium, 8% Nickel, BPA-free, non-reactive with acidic dishes) with fitted lids; combined mass of 4.0 kg trays + 7.0 kg cooked food (total thermal mass C_load = 27.2 kJ/K).',
+        specs: [
+          ['Tray Material', 'AISI 304 Stainless Steel (18Cr-8Ni)'],
+          ['Payload Mass', '20 Meals @ 350 g (7 kg Food + 4 kg Trays)'],
+          ['Layout', '4 Columns × 5 Tiers Thermal Stack'],
+          ['Load → Arrival', '66.0°C → 60.5°C @ 4 Hrs (WHO Safe)'],
+          ['Hygiene Grade', 'Food-Grade, BPA-Free, Autoclave Safe']
+        ]
+      }
     },
     {
-      code: 'PIN 04 / 06',
-      id: { role: 'JANTUNG PENYIMPAN PANAS ALAMI', title: 'Pelat 3,5 kg Bio-PCM Sawit (SSPCM)', desc: 'Komposit 70% asam palmitat limbah sawit + 30% biochar cangkang sawit (Tm 61,5°C; L_eff 120 kJ/kg). Direndam air panas sisa dapur pagi hari (±67°C), lalu melepas panas perlahan >5 jam tanpa listrik.', specs: [['Bahan Baku', 'Asam Palmitat + Biochar PKS'], ['Cara Isi Ulang', 'Air/Uap Panas Sisa SPPG (±67°C)'], ['Umur Pakai', '1.000 Siklus (4–5 Tahun)'], ['Biaya Efektif', 'Rp28 / porsi (termasuk boks)']] },
-      en: { role: 'NATURAL LATENT HEAT CORE', title: '3.5 kg Palm Bio-PCM Plate (SSPCM)', desc: '70% palm palmitic acid + 30% palm-shell biochar (Tm 61.5°C; conservative L_eff 120 kJ/kg). Recharged in SPPG kitchen hot water (~67°C) and releases isothermal heat for 5+ hrs electricity-free.', specs: [['Feedstock', 'Palmitic Acid + PKS Biochar'], ['Recharging', 'SPPG Waste Hot Water (~67°C)'], ['Lifespan', '1,000 Cycles (4–5 Years)'], ['Amortized Cost', 'Rp28 / meal (incl. box)']] }
+      num: '04',
+      code: { id: 'KOMPONEN 04 / 06', en: 'COMPONENT 04 / 06' },
+      id: {
+        shortTitle: 'Pelat SSPCM Sawit 3,5 kg',
+        matTag: '70% Asam Palmitat + 30% Biochar PKS',
+        role: 'JANTUNG PENYIMPAN PANAS ALAMI',
+        title: 'Pelat 3,5 kg Bio-PCM Sawit (Shape-Stabilized PCM)',
+        desc: 'Menyimpan panas laten besar saat direndam air panas sisa dapur SPPG (±67°C) selama 30–45 menit di pagi hari, lalu melepaskan panas stabil di kisaran 61,5°C selama >5 jam tanpa listrik.',
+        materials: '<strong>Komposit 70% Asam Palmitat (<em>Palmitic Acid</em>)</strong> turunan oleokimia limbah sawit lokal (titik leleh 61,5°C) yang terkunci kapiler dalam <strong>30% Biochar Cangkang Kelapa Sawit (PKS)</strong> berpori mikro agar tetap padat &amp; anti-bocor, dibungkus ganda <strong>selubung HDPE + aluminium food-grade tersegel panas</strong>.',
+        specs: [
+          ['Komposisi Inti', '70% Asam Palmitat + 30% Biochar PKS'],
+          ['Enkapsulasi Ganda', 'HDPE + Aluminium Food-Grade Heat-Sealed'],
+          ['Kalor Laten & Tm', 'L_eff 120 kJ/kg • Titik Leleh 61,5°C'],
+          ['Cara Isi Ulang', 'Air/Uap Panas Sisa SPPG (±67°C, 30–45 mnt)'],
+          ['Umur & Biaya', '1.000 Siklus (4–5 Thn) • Rp28/porsi']
+        ]
+      },
+      en: {
+        shortTitle: '3.5 kg Palm SSPCM Plate',
+        matTag: '70% Palmitic Acid + 30% PKS Biochar',
+        role: 'NATURAL LATENT HEAT CORE',
+        title: '3.5 kg Palm Bio-PCM Plate (Shape-Stabilized PCM)',
+        desc: 'Absorbs dense latent heat during a 30–45 min dawn bath in residual SPPG kitchen hot water (~67°C), then releases steady ~61.5°C warmth for 5+ hours with zero electricity.',
+        materials: '<strong>Composite of 70% Palmitic Acid</strong> derived from local palm oleochemical waste (Tm 61.5°C) locked via capillary action inside <strong>30% micro-porous Palm Kernel Shell (PKS) Biochar</strong> (leak-proof shape-stabilized), double-encapsulated inside a <strong>heat-sealed food-grade HDPE + aluminum casing</strong>.',
+        specs: [
+          ['Core Formula', '70% Palmitic Acid + 30% PKS Biochar'],
+          ['Double Encap', 'Heat-Sealed Food-Grade HDPE + Aluminum'],
+          ['Latent & Melt', 'L_eff 120 kJ/kg • Melt Point 61.5°C'],
+          ['Recharging', 'SPPG Residual Hot Water (~67°C, 30–45m)'],
+          ['Lifespan & Cost', '1,000 Cycles (4–5 Yrs) • Rp28/meal']
+        ]
+      }
     },
     {
-      code: 'PIN 05 / 06',
-      id: { role: 'SELIMUT PENAHAN DINGIN LUAR', title: 'Dinding Insulasi Busa Poliuretan (PU) 3 cm', desc: 'Lapisan busa PU padat (k = 0,025 W/m·K; U_ef = 0,897 W/m²·K) mencegah udara dingin luar maupun hujan 23°C menyedot panas dari makanan.', specs: [['Ketebalan', '3,0 cm Busa PU Padat'], ['Konduktivitas', '0,025 W/(m·K)'], ['Luas Kotak', '1,0876 m² (55×38×36 cm)'], ['Kinerja Hujan', 'Lulus 4,32 jam @ 23°C']] },
-      en: { role: 'THERMAL BARRIER BLANKET', title: '3 cm Polyurethane (PU) Foam Insulation', desc: 'Closed-cell PU foam (k = 0.025 W/m·K; U_ef = 0.897 W/m²·K) cuts heat loss 4.2× vs. plain plastic even during cold 23°C rainstorms.', specs: [['Thickness', '3.0 cm Rigid PU Foam'], ['Conductivity', '0.025 W/(m·K)'], ['Surface Area', '1.0876 m² (55×38×36 cm)'], ['Rain Test', 'Passes 4.32 hrs @ 23°C']] }
+      num: '05',
+      code: { id: 'KOMPONEN 05 / 06', en: 'COMPONENT 05 / 06' },
+      id: {
+        shortTitle: 'Insulasi Busa PU 3 cm',
+        matTag: 'Closed-Cell Rigid Polyurethane Foam',
+        role: 'SELIMUT PENAHAN DINGIN LUAR',
+        title: 'Dinding Insulasi Busa Poliuretan (PU) Kaku 3 cm',
+        desc: 'Lapisan selimut termal berpori tertutup yang memangkas kebocoran panas 4,2× lebih rendah dibanding boks plastik PP biasa, menjaga pangan tetap lulus >60°C meski hujan deras 23°C.',
+        materials: '<strong>Busa Poliuretan kaku sel tertutup (<em>Closed-Cell Rigid Polyurethane Foam</em>) bebas CFC/HCFC</strong> berdensitas tinggi (~40 kg/m³) setebal <strong>30 mm</strong> yang diinjeksikan penuh tanpa celah di seluruh dinding samping dan dasar boks (konduktivitas k = 0,025 W/m·K).',
+        specs: [
+          ['Komposisi Bahan', 'Rigid Closed-Cell PU Foam (Bebas CFC)'],
+          ['Ketebalan & Densitas', '3,0 cm (30 mm) • ~40 kg/m³'],
+          ['Konduktivitas (k)', '0,025 W/(m·K) • U_ef = 0,897 W/(m²·K)'],
+          ['Luas Permukaan', '1,0876 m² (Geometri 55×38×36 cm)'],
+          ['Uji Hujan 23°C', 'Lulus >60°C Selama 4,32 Jam (259 mnt)']
+        ]
+      },
+      en: {
+        shortTitle: '3 cm PU Foam Insulation',
+        matTag: 'Closed-Cell Rigid Polyurethane Foam',
+        role: 'THERMAL BARRIER BLANKET',
+        title: '3 cm Rigid Polyurethane (PU) Foam Insulation Liner',
+        desc: 'Closed-cell thermal barrier that slashes heat loss 4.2× compared to plain PP plastic boxes, keeping meals safely >60°C even during cold 23°C tropical rainstorms.',
+        materials: 'High-density (~40 kg/m³) <strong>CFC/HCFC-free closed-cell rigid Polyurethane (PU) foam</strong> injected seamlessly at <strong>30 mm thickness</strong> across all side walls and floor cavity (low thermal conductivity k = 0.025 W/m·K).',
+        specs: [
+          ['Material Grade', 'CFC-Free Closed-Cell Rigid PU Foam'],
+          ['Thickness & Density', '3.0 cm (30 mm) • ~40 kg/m³'],
+          ['Conductivity (k)', '0.025 W/(m·K) • U_ef = 0.897 W/(m²·K)'],
+          ['Surface Area', '1.0876 m² (55×38×36 cm Envelope)'],
+          ['23°C Rain Test', 'Passes >60°C for 4.32 Hrs (259 min)']
+        ]
+      }
     },
     {
-      code: 'PIN 06 / 06',
-      id: { role: 'CANGKANG TAHAN BANTING & CUCI', title: 'Boks Luar HDPE Food-Grade — 0% Elektronik', desc: 'Bebas kabel, chip, dan baterai sehingga petugas dapur dapat langsung mencucinya dengan air panas 70–80°C setiap siang tanpa risiko korsleting maupun sampah elektronik.', specs: [['Material', 'HDPE Food-Grade Tahan Panas'], ['Komponen Aktif', '0% (Nol Baterai / Nol PCB)'], ['Total CapEx Boks', 'Rp560.000 / kotak (20 porsi)'], ['Sanitasi', 'Cuci Air Panas 70–80°C Aman']] },
-      en: { role: 'RUGGED HOT-WASH SHELL', title: 'Food-Grade HDPE Outer Shell — 0% Electronics', desc: 'Completely free of wires, PCBs, and batteries so kitchen staff can sanitize it daily in 70–80°C hot water with zero failure risk and zero e-waste.', specs: [['Material', 'Heat-Resistant Food-Grade HDPE'], ['Active Parts', '0% (Zero Battery / Zero PCB)'], ['Box CapEx', 'Rp560,000 / box (20 meals)'], ['Sanitation', '70–80°C Hot-Wash Safe']] }
+      num: '06',
+      code: { id: 'KOMPONEN 06 / 06', en: 'COMPONENT 06 / 06' },
+      id: {
+        shortTitle: 'Boks Luar HDPE Food-Grade',
+        matTag: 'HDPE #2 Food-Grade • 0% Elektronik',
+        role: 'CANGKANG TAHAN BANTING & CUCI',
+        title: 'Boks Luar HDPE Food-Grade — 0% Elektronik',
+        desc: 'Cangkang pelindung kokoh yang sengaja didesain 100% pasif tanpa kabel, PCB, maupun baterai agar bebas korsleting saat dicuci air panas setiap hari dan tidak menimbulkan sampah baterai.',
+        materials: '<strong>Polietilena Densitas Tinggi (HDPE #2 Food-Grade, BPA-free, UV-stabilized)</strong> dinding struktural tahan benturan &amp; tumpukan, dengan <strong>pegangan ergonomis terintegrasi, rusuk pengaku samping, dan pelat kode batch tahan air</strong> — <strong>0% komponen elektronik</strong>.',
+        specs: [
+          ['Material Cangkang', 'HDPE #2 Food-Grade, BPA-Free, UV-Stabil'],
+          ['Komponen Elektronik', '0% (Nol Baterai / Nol Sensor / Nol Kabel)'],
+          ['Dimensi Eksternal', '55 × 38 × 36 cm (Tahan Tumpuk & 3T)'],
+          ['Sanitasi Harian', 'Aman Cuci Air Panas 70–80°C + Sabun'],
+          ['Total CapEx Unit', 'Rp560.000 / Boks Lengkap (20 Porsi)']
+        ]
+      },
+      en: {
+        shortTitle: 'Food-Grade HDPE Shell',
+        matTag: 'HDPE #2 Food-Grade • 0% Electronics',
+        role: 'RUGGED HOT-WASH SHELL',
+        title: 'Food-Grade HDPE Outer Shell — 0% Electronics',
+        desc: 'Impact-resistant outer shell intentionally built 100% passive with zero wires, PCBs, or batteries so kitchen staff can wash it daily in hot water with zero e-waste.',
+        materials: 'Thick-walled <strong>Food-Grade High-Density Polyethylene (HDPE #2, BPA-free, UV-stabilized)</strong> engineered for rural/3T transport impact, featuring <strong>molded side carry handles, structural stiffening ribs, and waterproof ID badge</strong> — strictly <strong>0% electronics</strong>.',
+        specs: [
+          ['Shell Material', 'HDPE #2 Food-Grade, BPA-Free, UV-Stable'],
+          ['Electronics Inside', '0% (Zero Battery / Zero PCB / Zero Wires)'],
+          ['Dimensions', '55 × 38 × 36 cm (Stackable Rural-Ready)'],
+          ['Daily Sanitation', '70–80°C Hot-Water & Detergent Safe'],
+          ['Complete Box CapEx', 'Rp560,000 / Complete Box (20 Meals)']
+        ]
+      }
     }
   ];
 
-  function updateInspector() {
+  function sync3DCallout(triggerPulse = false) {
     const raw = PINS[activePin], p = raw[lang];
-    document.getElementById('inspectorCode').textContent = raw.code;
+    const elNum = document.getElementById('calloutNum');
+    const elName = document.getElementById('calloutName');
+    const elMat = document.getElementById('calloutMat');
+    if (elNum) elNum.textContent = raw.num;
+    if (elName) elName.textContent = p.shortTitle;
+    if (elMat) elMat.textContent = p.matTag;
+    if (window.TS3D && typeof window.TS3D.setActivePin === 'function') {
+      window.TS3D.setActivePin(activePin, { num: raw.num, title: p.shortTitle, matTag: p.matTag }, triggerPulse);
+    }
+  }
+
+  function updateInspector(flash = false) {
+    const raw = PINS[activePin], p = raw[lang];
+    document.getElementById('inspectorCode').textContent = raw.code[lang];
     document.getElementById('pinRole').textContent = p.role;
     document.getElementById('pinTitle').textContent = p.title;
     document.getElementById('pinDesc').textContent = p.desc;
+    const matEl = document.getElementById('pinMaterials');
+    if (matEl) matEl.innerHTML = p.materials;
     document.getElementById('pinSpecs').innerHTML = p.specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     document.querySelectorAll('#pinGrid .pin-btn').forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-pin')) === activePin));
+    sync3DCallout(flash);
+    if (flash) {
+      const box = document.getElementById('inspectorDetail');
+      if (box) {
+        box.classList.remove('flash');
+        void box.offsetWidth;
+        box.classList.add('flash');
+      }
+    }
   }
 
+  function selectComponentPin(pinIdx) {
+    activePin = Math.max(0, Math.min(PINS.length - 1, Number(pinIdx)));
+    activeLayer = 2;
+    syncLayerUI();
+    // Auto-reveal internal layers so the clicked component & its 3D callout line are ALWAYS unobstructed
+    if (activePin === 3 || activePin === 4) {
+      if (explodePct < 65) setExplode(85);
+    } else if (activePin === 0 || activePin === 1 || activePin === 2) {
+      if (explodePct === 0 && !lidOpen) setOpenLidState(true);
+    }
+    updateInspector(true);
+    drawStudioCanvas();
+  }
+
+  window.onTS3DPinSelect = (pinIdx) => selectComponentPin(pinIdx);
+
   document.querySelectorAll('#pinGrid .pin-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePin = Number(btn.getAttribute('data-pin'));
-      activeLayer = 2;
-      syncLayerUI();
-      updateInspector();
-      if (activePin === 3 || activePin === 4) {
-        if (explodePct < 55) setExplode(75);
-      } else if (activePin === 0 || activePin === 1 || activePin === 2) {
-        if (explodePct === 0 && !lidOpen) setOpenLidState(true);
-      }
-      if (window.TS3D) window.TS3D.highlightPin(activePin);
-      drawStudioCanvas();
-    });
+    btn.addEventListener('click', () => selectComponentPin(Number(btn.getAttribute('data-pin'))));
   });
 
   function syncLayerUI() {
