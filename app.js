@@ -126,7 +126,7 @@
   }
 
   function runThermalSim(T_amb, m_pcm) {
-    const tEnd = 21600, dt = 2.0, sampleEvery = 15;
+    const tEnd = 21600, dt = 1.0, sampleEvery = 30;
     const steps = Math.round(tEnd / dt);
     const times = [], T_pp = [], T_ins = [], T_ts = [], fl_ts = [];
     let tpp = PHYS.T_init_food, tins = PHYS.T_init_food, tf = PHYS.T_init_food;
